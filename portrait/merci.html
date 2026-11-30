@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Merci · Bertrand Basset Portrait</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="portrait.css?v=20261130">
+<style>
+.merci-page { min-height: calc(100vh - 65px); display: flex; align-items: center; }
+.merci-page .wrap { padding: clamp(48px, 8vw, 120px) var(--marge); max-width: 1240px; margin: 0 auto; }
+.merci-page h1 { font-weight: 200; font-size: clamp(40px, 6vw, 88px); line-height: 1; letter-spacing: -.025em; margin: 0 0 28px; }
+.merci-page h1 b { font-weight: 200; color: var(--rouge); }
+.merci-page p { font-weight: 300; font-size: clamp(19px, 1.9vw, 26px); line-height: 1.4; max-width: 26em; margin: 0 0 18px; }
+.merci-page p span { color: var(--gris); }
+.merci-page .actions { margin-top: 36px; }
+</style>
+</head><body>
+<div class="bandeau"><div class="wrap">
+  <a class="marque" href="index.html" title="Bertrand Basset Portrait"><img src="../assets/logo-b.svg" alt=""><span>Bertrand Basset <em>· Portrait</em></span></a>
+  <nav class="menu" aria-label="Sections"><a href="index.html#seances">Séances</a><a href="index.html#series">Séries</a><a href="index.html#lieu">Le lieu</a></nav>
+</div></div>
+<main class="merci-page"><div class="wrap">
+  <h1>Merci<b>.</b></h1>
+  <p id="seance">Votre séance est réservée. <span>Je vous écris dans la journée pour fixer la date, et on commence par parler.</span></p>
+  <p id="cadeau" hidden>Le bon cadeau est réglé. <span>Je l'écris, je le numérote et je le signe. Dites-moi si vous le retirez au studio ou si je l'envoie par la poste : je vous écris dans la journée.</span></p>
+  <p><span>Le reçu Stripe arrive par e-mail. La facture suit, sans TVA, artiste-auteur.</span></p>
+  <div class="actions"><a class="lien" href="index.html">Retour à la page</a></div>
+</div></main>
+<script>
+if (/[?&]cadeau=1/.test(location.search)) { document.getElementById('seance').hidden = true; document.getElementById('cadeau').hidden = false; }
+</script>
+</body></html>

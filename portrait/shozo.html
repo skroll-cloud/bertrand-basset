@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Shōzō, les premiers portraits du studio de Carantec. Sept personnes, une table, une toile peinte, le temps qu'il faut.">
+<title>Shōzō, les premiers portraits · Bertrand Basset Portrait</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500&family=Noto+Serif+JP:wght@400&display=swap">
+<link rel="stylesheet" href="portrait.css?v=20261130">
+<style>
+.shozo { background: #2e3620; color: #ece9df; min-height: 100vh; }
+.shozo .bandeau { background: rgba(46, 54, 32, .86); border-bottom-color: #4a5433; color: #ece9df; }
+.shozo .bandeau a, .shozo .bandeau .marque span { color: #ece9df; }
+.shozo .bandeau .bouton { border-color: #ece9df; }
+.shozo .bandeau .marque img { filter: invert(1); }
+.shozo .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--marge); }
+.shozo .entree { padding: clamp(56px, 9vw, 120px) 0 clamp(40px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
+.shozo .kanji { font-family: "Noto Serif JP", serif; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: .5em; color: #b9b6a6; margin: 0 0 18px; }
+.shozo h1 { font-weight: 200; font-size: clamp(56px, 9vw, 140px); line-height: .95; letter-spacing: .06em; margin: 0 0 20px -.02em; }
+.shozo .sous { font-weight: 300; font-size: clamp(19px, 1.9vw, 26px); line-height: 1.4; max-width: 24em; margin: 0; }
+.shozo .sous span { color: #b9b6a6; }
+.shozo .vernissage { margin: 26px 0 0; font-weight: 400; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: #b9b6a6; }
+.shozo .cartel { border-top: 1px solid #4a5433; padding-top: 28px; }
+.shozo .cartel p { margin: 0 0 14px; font-weight: 300; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; color: #d9d6c8; }
+.shozo .cartel p.todo-cartel { color: #b9b6a6; font-style: italic; }
+.shozo .mur { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); padding: clamp(32px, 5vw, 72px) 0; }
+.shozo .mur figure { margin: 0; }
+.shozo .mur img { width: 100%; height: auto; display: block; }
+.shozo .mur figcaption { margin-top: 12px; font-weight: 400; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: #b9b6a6; }
+.shozo .mur figure.large { grid-column: span 2; }
+.shozo .fin { border-top: 1px solid #4a5433; padding: clamp(36px, 5vw, 64px) 0 clamp(56px, 8vw, 100px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: center; }
+.shozo .fin p { margin: 0; font-weight: 300; font-size: clamp(20px, 2vw, 30px); line-height: 1.35; max-width: 22em; }
+.shozo .fin p span { color: #b9b6a6; }
+.shozo .fin .bouton { border-color: #ece9df; color: #ece9df; }
+.shozo .fin .bouton.plein { background: #ece9df; color: #2e3620; }
+.shozo .retour { margin: 0 0 40px; }
+.shozo .retour a { color: #b9b6a6; }
+.shozo footer { border-top-color: #4a5433; color: #b9b6a6; }
+.shozo footer a { color: #b9b6a6; }
+.shozo .note-jp { font-family: "Noto Serif JP", serif; letter-spacing: .3em; margin-right: 10px; }
+@media (max-width: 900px) { .shozo .entree { grid-template-columns: 1fr; } .shozo .mur { grid-template-columns: 1fr 1fr; } .shozo .mur figure.large { grid-column: span 2; } .shozo .fin { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .shozo .mur { grid-template-columns: 1fr; } .shozo .mur figure.large { grid-column: auto; } }
+</style>
+</head><body class="shozo">
+
+<div class="bandeau"><div class="wrap">
+  <a class="marque" href="index.html" title="Bertrand Basset Portrait"><img src="../assets/logo-b.svg" alt=""><span>Bertrand Basset <em>· Portrait</em></span></a>
+  <nav class="menu" aria-label="Sections">
+    <a href="index.html#seances">Séances</a><a href="index.html#series">Séries</a><a href="index.html#memoire">Mémoire</a><a href="index.html#lieu">Le lieu</a>
+    <a class="bouton" href="index.html#reserver">Réserver</a>
+  </nav>
+</div></div>
+
+<main class="wrap">
+  <header class="entree">
+    <div>
+      <p class="kanji" lang="ja">肖像</p>
+      <h1>Shōzō</h1>
+      <p class="sous">Les premiers portraits du studio. <span>Sept personnes venues s'asseoir à la table de Léonie, sur la toile peinte, en octobre 2026.</span></p>
+      <p class="vernissage">Vernissage au studio en décembre · Carantec · date à venir</p>
+    </div>
+    <div class="cartel">
+      <p>Shōzō veut dire « portrait » en japonais. Dans les premiers studios de portrait du Japon, en 1862, on venait endimanché, on s'asseyait devant une toile et une seule lumière, et on repartait avec une image unique. On y venait aux grands moments de sa vie.</p>
+      <p>Ici, chacun est arrivé après une conversation sans appareil. La séance a duré le temps qu'il faut. Chacun a choisi son image : c'est elle qui est accrochée.</p>
+      </div>
+  </header>
+
+  <section class="mur" aria-label="Les sept portraits">
+    <figure><img src="../medias/shozo/fav-marie.jpg" alt="Marie, châle fleuri, les mains sur la table" loading="lazy"><figcaption>Marie · 16 octobre</figcaption></figure>
+    <figure><img src="../medias/shozo/fav-alice.jpg" alt="Alice" loading="lazy"><figcaption>Alice · 4 octobre</figcaption></figure>
+    <figure><img src="../medias/shozo/fav-carine.jpg" alt="Carine" loading="lazy"><figcaption>Carine · 6 octobre</figcaption></figure>
+    <figure class="large"><img src="../medias/shozo/fav-gautier.jpg" alt="Gautier" loading="lazy"><figcaption>Gautier · 3 octobre</figcaption></figure>
+    <figure><img src="../medias/shozo/fav-eva.jpg" alt="Eva" loading="lazy"><figcaption>Eva · 21 octobre</figcaption></figure>
+    <figure class="large"><img src="../medias/shozo/fav-axel.jpg" alt="Axel" loading="lazy"><figcaption>Axel · 9 octobre</figcaption></figure>
+    <figure><img src="../medias/shozo/fav-poupout.jpg" alt="Poupout" loading="lazy"><figcaption>Poupout · 9 octobre</figcaption></figure>
+  </section>
+
+  <section class="fin">
+    <p>La série continue. <span>Votre portrait peut être le huitième.</span></p>
+    <a class="bouton plein" href="index.html#reserver">Réserver une séance</a>
+  </section>
+  <p class="retour"><a href="index.html#series">← Les autres séries</a></p>
+</main>
+
+<footer><div class="wrap"><span><span class="note-jp" lang="ja">肖像</span>Shōzō, « portrait » en japonais.</span><span class="liens"><a href="index.html">Bertrand Basset Portrait</a><a href="../index.html">bertrandbasset.com</a></span></div></footer>
+
+</body></html>
