@@ -1,25 +1,124 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bertrand Basset, réalisateur : films, portraits d'archives pour France 2, documentaires, fictions.">
 <title>Réalisateur · Bertrand Basset</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=1795260613"></head><body>
-<header class="bandeau"><div class="wrap"><a class="marque" href="index.html" title="Accueil"><img src="assets/logo-b.svg" alt=""><span>Bertrand Basset</span></a><nav class="menu"><div class="col"><a class="chef" href="photographe.html">Photographe</a><div class="sous"><a href="photographe.html#portraits">Séries de portraits</a><a href="photographe.html#artistiques">Séries artistiques</a><a href="immersions.html">Immersions</a><a href="commande.html">Commande</a></div></div><div class="col ici second"><a class="chef" href="realisateur.html">Réalisateur</a><div class="sous"><a href="https://skroll.tv">Skroll</a><a href="film-jarrive.html">J'arrive</a><a href="portraits-archives.html">Portraits d'archives</a><a href="magazine-13h15.html">Magazine 13H15</a></div></div><a class="devis" href="index.html#ecrire"><span class="long">Demander un devis</span><span class="court">Devis</span></a></nav></div></header>
-<main class="wrap">
-<h1>Réalisateur</h1><p class="chapo">Films, portraits d'archives, télévision.</p>
-<div class="intro"><p>J'ai commencé par les archives. D'abord comme recherchiste à l'INA, puis documentaliste de « Mon Œil », la satire politique et médiatique de France 2, et de l'émission 13H15, où je préparais les documentaires politiques et surtout historiques.</p><p>Puis sont venus les portraits : ceux des invités du 20H30 du dimanche (Jean Rochefort et tous les autres), réalisés à partir d'archives INA. Le concept : ne pas tourner d'images, mais portraitiser les gens par leur empreinte médiatique.</p></div>
-<div class="row col"><span class="t"><a href="https://skroll.tv">Skroll</a></span><span class="m">2025-2026 · programme court de détournement des archives de la Cinémathèque de Bretagne · avec Sébastien Cassen et Pierre-Emmanuel Urcun · production Stank · un épisode chaque soir à 18 h</span></div>
-<div class="row col"><span class="t"><a href="film-jarrive.html">J'arrive</a></span><span class="m">2020 · court métrage de fiction, 14 min · 10 prix</span></div>
-<div class="row col"><span class="t"><a href="portraits-archives.html">Portraits d'archives</a></span><span class="m">2013-2017 · France 2, 20H30 le dimanche · 2 minutes, 100 % archives INA</span></div>
-<div class="row col"><span class="t"><a href="magazine-13h15.html">Magazine 13H15</a></span><span class="m">2009-2020 · France 2 · films de 30 à 40 minutes, sujets, Mon Œil</span></div>
-<div class="section">Et aussi</div>
-<div class="stage ecran" id="ecran" hidden><div class="lecteur"><iframe class="video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title=""></iframe></div></div>
-<a class="row film" href="https://vimeo.com/1192293542/57b7d733e5" data-vimeo="1192293542" data-h="57b7d733e5" data-titre="Ernest L'Hour, le dernier goémonier de l'île Callot"><span class="t">Ernest L'Hour, le dernier goémonier de l'île Callot</span><span class="m">film de musée · 2025 · 5 min · Musée de la Mer de Carantec · <span class="voir">Regarder</span></span></a>
-<a class="row film" href="https://vimeo.com/497898400/baf9db9edf" data-vimeo="497898400" data-h="baf9db9edf" data-titre="Un Zèbre dans le Kreiz Breizh"><span class="t">Un Zèbre dans le Kreiz Breizh</span><span class="m">documentaire · 51 min · DJ Zebra et le Bagad de Carhaix · <span class="voir">Regarder</span></span></a>
-<a class="row film" href="https://vimeo.com/237403523" data-vimeo="237403523" data-titre="Taxi Driver suédé par Michel Gondry"><span class="t">Taxi Driver suédé par Michel Gondry</span><span class="m">2 min 42 · <span class="voir">Regarder</span></span></a>
-<a class="row film" href="https://www.youtube.com/watch?v=O5iTddsVMyA" target="_blank" rel="noopener"><span class="t">Bretagne, road-trip dans les Monts d'Arrée</span><span class="m">film de commande · tourisme · <span class="voir">Voir sur YouTube</span></span></a>
+<link rel="stylesheet" href="style.css">
+<style>
+/* MAQUETTE DU FIL (21 nov. 2026) : ces règles ne servent qu'à fil.html tant que l'idée n'est pas validée. */
+.fil-tete .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 30px; padding-bottom: 30px; }
+.filtre { display: flex; flex-wrap: wrap; gap: 12px 30px; margin: clamp(22px, 3vw, 36px) 0 clamp(18px, 2.4vw, 28px); }
+.filtre button { font: inherit; font-weight: 400; font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; background: none; border: 0; border-bottom: 1px solid transparent; padding: 0 0 5px; color: var(--gris); cursor: pointer; }
+.filtre button:hover, .filtre a:hover { color: var(--encre); }
+.filtre a { font-weight: 400; font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; border-bottom: 1px solid transparent; padding: 0 0 5px; color: var(--gris); text-decoration: none; }
+.filtre a[aria-current="page"] { color: var(--encre); border-bottom-color: var(--rouge); }
+.filtre button[aria-pressed="true"] { color: var(--encre); border-bottom-color: var(--rouge); }
+.filtre .pastille { display: inline-block; width: 9px; height: 9px; margin-right: 9px; border: 1px solid var(--encre); }
+.pastille.photographe { background: #fff; } .pastille.realisateur { background: var(--encre); }
+.pastille.autres { background: #e9e6df; border-color: #c9c5ba; }
+/* les lignes du fil : une bande par contenu, de la couleur de sa famille */
+.flux { display: flex; flex-direction: column; gap: 3px; }
+.fil-ligne { border: 0; padding: 0 clamp(14px, 2vw, 28px); }
+.fil-ligne.photographe { background: #fff; }
+.fil-ligne.realisateur { background: var(--encre); color: #f1f0ec; }
+.fil-ligne.autres { background: #e9e6df; }
+.fil-ligne.autres .accroche { color: #66645d; }
+.fil-ligne .logo { margin: 0 0 clamp(18px, 2.6vw, 32px); } .fil-ligne .logo img { display: block; width: min(100%, 620px); }
+.fil-ligne summary { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; column-gap: clamp(16px, 2.6vw, 40px); }
+.fil-ligne.realisateur summary:hover .nom { color: #fff; }
+.fil-ligne.realisateur .lien-etiq { border-bottom-color: #f1f0ec; }
+.fil-ligne .ouvert { padding-bottom: clamp(24px, 3.4vw, 44px); }
+.fil-ligne .texte { max-width: 40em; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.6; margin: 0 0 clamp(18px, 2.6vw, 32px); }
+.fil-ligne .texte p { margin: 0 0 1em; }
+.fil-ligne .video { margin: 0 0 clamp(18px, 2.6vw, 32px); }
+.fil-ligne .liste .intro { margin: 0 0 14px; max-width: 40em; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.6; }
+.fil-ligne .liste .row { padding: 12px 0; } .fil-ligne .liste .row .t { font-size: 18px; } .fil-ligne .liste .row .m { font-size: 14.5px; }
+.fil-ligne[hidden] { display: none; }
+@media (max-width: 760px) { .fil-ligne summary { grid-template-columns: minmax(0, 1fr) auto; } }
+</style></head><body>
 
+<div class="bandeau fil-tete"><div class="wrap"><a class="marque" href="index.html" title="Accueil"><img src="assets/logo-b.svg" alt=""><span>Bertrand Basset</span></a></div></div>
+<main class="wrap">
+<div class="tete" id="actus"><h2>Réalisateur</h2></div>
+<div class="filtre" role="group" aria-label="Filtrer le fil">
+<a href="photographe.html"><span class="pastille photographe"></span>Photographe</a>
+<a href="realisateur.html" aria-current="page"><span class="pastille realisateur"></span>Réalisateur</a>
+<a href="autres-travaux.html"><span class="pastille autres"></span>Autres travaux</a>
+</div>
+<div class="flux">
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f2"><summary><span class="nom">Skroll, des images vraies, des histoires fausses</span><span class="accroche">Un épisode chaque soir à 18 h.</span></summary><div class="ouvert"><p class="logo"><img src="medias/skroll/logo-neon.png" alt="Skroll, des images vraies, des histoires fausses" loading="lazy"></p><div class="texte"><p>Programme court de détournement d'archives de la Cinémathèque de Bretagne, coécrit et réalisé avec Pierre-Emmanuel Urcun et Sébastien Cassen. Production Stank.</p></div><p class="suite-serie"><a class="lien-etiq" href="https://skroll.tv">Voir skroll.tv</a></p></div></details>
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f14"><summary><span class="nom">Ernest L'Hour, le dernier goémonier de l'île Callot</span><span class="accroche">Film de musée, entretien et archives. Musée de la Mer de Carantec.</span></summary><div class="ouvert"><iframe class="video" data-src="https://player.vimeo.com/video/1192293542?dnt=1&title=0&byline=0&portrait=0&h=57b7d733e5" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><div class="texte"><p>Un portrait d'Ernest L'Hour, le dernier goémonier de l'île Callot, mélangeant entretien et images d'archives de la Cinémathèque de Bretagne.</p></div></div></details>
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f17"><summary><span class="nom">J'arrive</span><span class="accroche">Court métrage de fiction. Dix prix.</span></summary><div class="ouvert"><iframe class="video" data-src="https://player.vimeo.com/video/390539243?dnt=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><div class="texte"><p>Après 65 ans de mariage, Hubert se retrouve seul le jour de la mort de Mamie ; sa petite-fille Léonie arrive pour l'aider ; oppressés par les adultes qui s'affairent, la meilleure idée est peut-être d'ouvrir un whisky hors d'âge.</p></div><p class="suite-serie"><a class="lien-etiq" href="film-jarrive.html">Le film, ses images, ses prix</a></p></div></details>
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f18"><summary><span class="nom">Armel Le Cléac'h, à l'assaut des flots</span><span class="accroche">Trente minutes pour le 13H15 de France 2.</span></summary><div class="ouvert"><iframe class="video" data-src="https://player.vimeo.com/video/361002531?dnt=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></details>
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f19"><summary><span class="nom">Bretagne, road-trip dans les Monts d'Arrée</span><span class="accroche">Film de commande, tourisme.</span></summary><div class="ouvert"><iframe class="video" data-src="https://www.youtube-nocookie.com/embed/O5iTddsVMyA" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></details>
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f20"><summary><span class="nom">Clips musicaux</span><span class="accroche">Réalisation.</span></summary><div class="ouvert"><iframe class="video" data-src="https://www.youtube-nocookie.com/embed/yrEFAC0SkO8" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><div class="liste"><div class="row"><span class="t"><a href="https://www.youtube.com/watch?v=yrEFAC0SkO8">Republik &amp; James Chance · Ich Bin Schmutzig</a></span><span class="m">avec Frank Darcel</span></div>
+<div class="row"><span class="t"><a href="https://vimeo.com/1053545674">Mr Leo · Sur la chaise</a></span></div>
+<div class="row"><span class="t">Émélie et Érelle</span></div>
+<div class="row"><span class="t"><a href="https://vimeo.com/220673001">Leyto</a></span><span class="m">1 jour avec : Leyto, pilote de série 2017</span></div>
+<div class="row"><span class="t">Zone Libre</span></div>
+<div class="row"><span class="t">OSB</span></div>
+<div class="row"><span class="t">Captations de concerts, portraits de musiciens</span><span class="m">Citizen Jazz · Jazz à Luz 2010</span></div></div></div></details>
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f21"><summary><span class="nom">Portrait d'archives, Jean Rochefort</span><span class="accroche">Trouver l'archive que tout le monde aurait aimé oublier.</span></summary><div class="ouvert"><iframe class="video" data-src="https://player.vimeo.com/video/237381173?dnt=1&title=0&byline=0&portrait=0&h=1595582296" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><div class="texte"><p>Passionné d'archives dans la rédaction de Laurent Delahousse, 13H15 et 20H30, je me suis vu confier les portraits des invités de 20H30 le dimanche, réalisés 100 % à partir d'archives INA.</p><p>Mon concept : chercher à trouver dans les archives l'empreinte médiatique de chaque personne invitée. Mon jeu, mon défi personnel : trouver l'archive que tout le monde aurait aimé oublier. L'invité étant en plateau, mon but était d'avoir une réaction.</p></div></div></details>
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f22"><summary><span class="nom">Portrait d'archives, Claude Lelouch</span><span class="accroche">Portrait d'un invité du 20H30 le dimanche, sur France 2. Deux minutes, 100 % archives INA.</span></summary><div class="ouvert"><iframe class="video" data-src="https://player.vimeo.com/video/236965320?dnt=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></details>
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f23"><summary><span class="nom">Portrait d'archives, Daniel Cohn-Bendit</span><span class="accroche">Portrait d'un invité du 20H30 le dimanche, sur France 2. Deux minutes, 100 % archives INA.</span></summary><div class="ouvert"><iframe class="video" data-src="https://player.vimeo.com/video/145245658?dnt=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></details>
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f24"><summary><span class="nom">Portrait d'archives, Marc Levy</span><span class="accroche">Portrait d'un invité du 20H30 le dimanche, sur France 2. Deux minutes, 100 % archives INA.</span></summary><div class="ouvert"><iframe class="video" data-src="https://player.vimeo.com/video/240574987?dnt=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></details>
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f25"><summary><span class="nom">Portrait d'archives, Aurélie Filippetti</span><span class="accroche">Portrait d'un invité du 20H30 le dimanche, sur France 2. Deux minutes, 100 % archives INA.</span></summary><div class="ouvert"><iframe class="video" data-src="https://player.vimeo.com/video/240647057?dnt=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></details>
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f26"><summary><span class="nom">Les hommes du commando Kieffer</span><span class="accroche">Quarante minutes pour le 13H15 de France 2. Archives Pathé, INA.</span></summary><div class="ouvert"><iframe class="video" data-src="https://player.vimeo.com/video/112494202?dnt=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></details>
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f27"><summary><span class="nom">À vos postes ! L'arrivée de la télévision en France</span><span class="accroche">Quarante minutes d'archives pour le 13H15 de France 2.</span></summary><div class="ouvert"><iframe class="video" data-src="https://player.vimeo.com/video/236639345?dnt=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></details>
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f28"><summary><span class="nom">Un Zèbre dans le Kreiz Breizh</span><span class="accroche">Documentaire. DJ Zebra et le Bagad de Carhaix.</span></summary><div class="ouvert"><iframe class="video" data-src="https://player.vimeo.com/video/497898400?dnt=1&title=0&byline=0&portrait=0&h=baf9db9edf" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></details>
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f29"><summary><span class="nom">Taxi Driver suédé par Michel Gondry</span><span class="accroche"></span></summary><div class="ouvert"><iframe class="video" data-src="https://player.vimeo.com/video/237403523?dnt=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></details>
+<details class="ligne-serie fil-ligne realisateur" name="fil" data-fam="realisateur" id="f30"><summary><span class="nom">Mon Œil, avec Michel Mompontet</span><span class="accroche">La chronique satirique du 13H15. 209 numéros.</span></summary><div class="ouvert"><iframe class="video" data-src="https://www.dailymotion.com/embed/video/xb2fu9" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><div class="texte"><p>Assistant réalisateur, documentaliste, archiviste, recherche d'images (INA, Reuters, Pathé, AFP, web).</p></div></div></details>
+</div>
 </main>
-<footer><div class="wrap"><span>Bertrand Basset, photographe &amp; réalisateur, Carantec</span><span class="liens"><a href="a-propos.html">À propos</a><a href="autres-travaux.html">Autres travaux</a><a href="index.html#ecrire">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="https://www.instagram.com/bertrandbasset/">Instagram</a><a href="https://www.linkedin.com/in/bertrand-basset-359790b3/">LinkedIn</a><a href="https://www.youtube.com/@bertrandbasset">YouTube</a><a href="https://vimeo.com/bertrandbasset">Vimeo</a></span></div></footer>
-<script src="video.js?v=1795123957"></script>
-<script src="compteur.js?v=1795260553" defer></script>
+<section class="wrap ecrire">
+  <div><h2 id="ecrire">Écrire</h2><p class="deux">Dites-moi en deux lignes ce que vous imaginez. <span>Je réponds avec une proposition et un devis.</span></p></div>
+  <form id="devis">
+    <label class="champ"><span class="etiq">Votre nom</span><input type="text" name="nom" autocomplete="name" required></label>
+    <label class="champ"><span class="etiq">Votre e-mail</span><input type="email" name="email" autocomplete="email" required></label>
+    <label class="champ"><span class="etiq">Votre idée, en deux lignes</span><textarea name="message" rows="3"></textarea></label>
+    <label class="piege" aria-hidden="true">Ne pas remplir<input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+    <button class="bouton" type="submit">Envoyer la demande</button>
+    <p class="retour" role="status" aria-live="polite"></p>
+  </form>
+</section>
+<div class="wrap">
+</div>
+<!--PIED-->
+<script src="serie.js"></script>
+<script>
+/* envoi : la demande est enregistrée et le studio reçoit un mail (fonction Supabase « devis-demande ») */
+var DEVIS = 'https://suecslynruuputmujudg.supabase.co/functions/v1/devis-demande';
+document.getElementById('devis').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = this, bouton = f.querySelector('button'), retour = f.querySelector('.retour');
+  var envoi = { projet: '', nom: f.nom.value, email: f.email.value, message: f.message.value, site: f.site.value, page: location.host + location.pathname };
+  bouton.disabled = true; bouton.textContent = 'Envoi…'; retour.textContent = '';
+  fetch(DEVIS, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(envoi) })
+    .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+    .then(function (r) {
+      if (!r.ok || !r.d.recu) throw new Error(r.d.error || '');
+      f.innerHTML = '<p class="merci">Merci, votre demande est bien partie. <span>Je vous réponds très vite.</span></p>';
+    })
+    .catch(function (err) {
+      bouton.disabled = false; bouton.textContent = 'Envoyer la demande';
+      retour.textContent = (err.message || 'L\u2019envoi n\u2019a pas abouti.') + ' Vous pouvez aussi écrire à bertrandbassetstudio@gmail.com.';
+    });
+});
+
+/* le filtre, et les vidéos qui ne chargent qu'à l'ouverture de leur ligne */
+(function(){
+  var lignes=[].slice.call(document.querySelectorAll('.fil-ligne')), boutons=[].slice.call(document.querySelectorAll('.filtre button'));
+  function filtrer(fam){
+    lignes.forEach(function(l){ var vu=!fam||l.dataset.fam===fam; l.hidden=!vu; if(!vu) l.open=false; });
+    boutons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.fam===fam)); });
+    try{ history.replaceState(null,'',fam?'#'+fam:location.pathname); }catch(e){}
+  }
+  boutons.forEach(function(b){ b.addEventListener('click', function(){ filtrer(b.getAttribute('aria-pressed')==='true' ? '' : b.dataset.fam); }); });
+  var depart=location.hash.slice(1); if(boutons.some(function(b){ return b.dataset.fam && b.dataset.fam===depart; })) filtrer(depart);
+  lignes.forEach(function(l){ l.addEventListener('toggle', function(){
+    [].forEach.call(l.querySelectorAll('iframe[data-src]'), function(f){ if(l.open){ if(!f.src) f.src=f.dataset.src; } else f.removeAttribute('src'); });
+    if(l.open && !l.querySelector('.visionneuse')) l.scrollIntoView({behavior:'smooth',block:'start'});
+  }); });
+})();
+</script>
 </body></html>

@@ -1,18 +1,167 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bertrand Basset : films de commande, fabrication, transmission, engagements.">
 <title>Autres travaux · Bertrand Basset</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=1795260613"></head><body>
-<header class="bandeau"><div class="wrap"><a class="marque" href="index.html" title="Accueil"><img src="assets/logo-b.svg" alt=""><span>Bertrand Basset</span></a><nav class="menu"><div class="col"><a class="chef" href="photographe.html">Photographe</a><div class="sous"><a href="photographe.html#portraits">Séries de portraits</a><a href="photographe.html#artistiques">Séries artistiques</a><a href="immersions.html">Immersions</a><a href="commande.html">Commande</a></div></div><div class="col second"><a class="chef" href="realisateur.html">Réalisateur</a><div class="sous"><a href="https://skroll.tv">Skroll</a><a href="film-jarrive.html">J'arrive</a><a href="portraits-archives.html">Portraits d'archives</a><a href="magazine-13h15.html">Magazine 13H15</a></div></div><a class="devis" href="index.html#ecrire"><span class="long">Demander un devis</span><span class="court">Devis</span></a></nav></div></header>
-<main class="wrap">
-<h1>Autres travaux</h1><p class="chapo">Fabrication, transmission, archives, films, expositions.</p>
-<div class="row col"><span class="t"><a href="fabrication.html">Fabrication</a></span><span class="m">étalonnage, montage, direction de post-production, chef opérateur, films de commande, clips</span></div>
-<div class="row col"><span class="t"><a href="transmission.html">Transmission</a></span><span class="m">formateur et intervenant, éducation à l'image</span></div>
-<div class="row col"><span class="t"><a href="archives.html">Archives</a></span><span class="m">la liste complète, du plus récent au plus ancien</span></div>
-<div class="row col"><span class="t"><a href="films.html">Films</a></span><span class="m">fiction, télévision, documentaire, projets en écriture, presse</span></div>
+<link rel="stylesheet" href="style.css">
+<style>
+/* MAQUETTE DU FIL (21 nov. 2026) : ces règles ne servent qu'à fil.html tant que l'idée n'est pas validée. */
+.fil-tete .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 30px; padding-bottom: 30px; }
+.filtre { display: flex; flex-wrap: wrap; gap: 12px 30px; margin: clamp(22px, 3vw, 36px) 0 clamp(18px, 2.4vw, 28px); }
+.filtre button { font: inherit; font-weight: 400; font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; background: none; border: 0; border-bottom: 1px solid transparent; padding: 0 0 5px; color: var(--gris); cursor: pointer; }
+.filtre button:hover, .filtre a:hover { color: var(--encre); }
+.filtre a { font-weight: 400; font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; border-bottom: 1px solid transparent; padding: 0 0 5px; color: var(--gris); text-decoration: none; }
+.filtre a[aria-current="page"] { color: var(--encre); border-bottom-color: var(--rouge); }
+.filtre button[aria-pressed="true"] { color: var(--encre); border-bottom-color: var(--rouge); }
+.filtre .pastille { display: inline-block; width: 9px; height: 9px; margin-right: 9px; border: 1px solid var(--encre); }
+.pastille.photographe { background: #fff; } .pastille.realisateur { background: var(--encre); }
+.pastille.autres { background: #e9e6df; border-color: #c9c5ba; }
+/* les lignes du fil : une bande par contenu, de la couleur de sa famille */
+.flux { display: flex; flex-direction: column; gap: 3px; }
+.fil-ligne { border: 0; padding: 0 clamp(14px, 2vw, 28px); }
+.fil-ligne.photographe { background: #fff; }
+.fil-ligne.realisateur { background: var(--encre); color: #f1f0ec; }
+.fil-ligne.autres { background: #e9e6df; }
+.fil-ligne.autres .accroche { color: #66645d; }
+.fil-ligne .logo { margin: 0 0 clamp(18px, 2.6vw, 32px); } .fil-ligne .logo img { display: block; width: min(100%, 620px); }
+.fil-ligne summary { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; column-gap: clamp(16px, 2.6vw, 40px); }
+.fil-ligne.realisateur summary:hover .nom { color: #fff; }
+.fil-ligne.realisateur .lien-etiq { border-bottom-color: #f1f0ec; }
+.fil-ligne .ouvert { padding-bottom: clamp(24px, 3.4vw, 44px); }
+.fil-ligne .texte { max-width: 40em; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.6; margin: 0 0 clamp(18px, 2.6vw, 32px); }
+.fil-ligne .texte p { margin: 0 0 1em; }
+.fil-ligne .video { margin: 0 0 clamp(18px, 2.6vw, 32px); }
+.fil-ligne .liste .intro { margin: 0 0 14px; max-width: 40em; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.6; }
+.fil-ligne .liste .row { padding: 12px 0; } .fil-ligne .liste .row .t { font-size: 18px; } .fil-ligne .liste .row .m { font-size: 14.5px; }
+.fil-ligne[hidden] { display: none; }
+@media (max-width: 760px) { .fil-ligne summary { grid-template-columns: minmax(0, 1fr) auto; } }
+</style></head><body>
 
-<div class="row col"><span class="t"><a href="expo.html">Expositions et presse</a></span><span class="m">en cours, à venir, passées</span></div>
+<div class="bandeau fil-tete"><div class="wrap"><a class="marque" href="index.html" title="Accueil"><img src="assets/logo-b.svg" alt=""><span>Bertrand Basset</span></a></div></div>
+<main class="wrap">
+<div class="tete" id="actus"><h2>Autres travaux</h2></div>
+<div class="filtre" role="group" aria-label="Filtrer le fil">
+<a href="photographe.html"><span class="pastille photographe"></span>Photographe</a>
+<a href="realisateur.html"><span class="pastille realisateur"></span>Réalisateur</a>
+<a href="autres-travaux.html" aria-current="page"><span class="pastille autres"></span>Autres travaux</a>
+</div>
+<div class="flux">
+<details class="ligne-serie fil-ligne autres" name="fil" data-fam="autres" id="f31"><summary><span class="nom">Films de commande</span><span class="accroche">Fondateur du studio Yellow Shoes.</span></summary><div class="ouvert"><div class="liste"><div class="intro"><p>Fondateur du studio Yellow Shoes, j'ai écrit, produit et réalisé de nombreux films et motion design pour des entreprises, des associations et des institutions : My Human Kit, Bulbenn, CCI Morlaix, Orchestre Symphonique de Bretagne, Assises de la Sécurité de Monaco, Fédération Internationale de l'Automobile, LB Group, groupe scolaire ECAM.</p></div>
+<div class="row"><span class="t">Viens dans ma boîte</span><span class="m">2018-2020 · 30 épisodes · conception, direction artistique · Pays de Morlaix</span></div>
+<div class="row"><span class="t">10 films touristiques pour la Baie de Morlaix</span><span class="m">2018 · écriture de la série et réalisation de trois épisodes · récompensé aux Trophées de la communication 2018</span></div>
+<div class="row"><span class="t">Films de formation, lycées pro sanitaire et social</span><span class="m">CAP AEPE, CAP EPC, Bac Pro ASSP, Bac Pro Vente, AEPA</span></div>
+<div class="row"><span class="t">Publicité TV « 100 jours pour entreprendre »</span><span class="m">2015 · scénario · chaîne nationale</span></div>
+<div class="row"><span class="t">100 ans de course automobile · film d'archives</span><span class="m">2012 · 52 min · FIA · réalisation collective, réalisateur-monteur</span></div></div></div></details>
+<details class="ligne-serie fil-ligne autres" name="fil" data-fam="autres" id="f32"><summary><span class="nom">Fiction en écriture</span><span class="accroche">Long métrage, court métrage, unitaire.</span></summary><div class="ouvert"><div class="liste"><div class="row"><span class="t">Ordure</span><span class="m">long métrage · auteur · en écriture (2024) · accompagnement Puissance et Âme, Groupe Ouest</span></div>
+<div class="row"><span class="t">Kapo</span><span class="m">court métrage</span></div>
+<div class="row"><span class="t">Des grumeaux dans la pâte à crêpes</span><span class="m">unitaire TV 52 min · co-écriture avec Christophe Lemoine · en développement (2023), déposé à l'appel à projets COM Breton</span></div></div></div></details>
+<details class="ligne-serie fil-ligne autres" name="fil" data-fam="autres" id="f33"><summary><span class="nom">Étalonnage</span><span class="accroche">Longs et courts métrages, documentaires, clips.</span></summary><div class="ouvert"><div class="liste"><div class="row"><span class="t">Le syndrome de l'escalier · court métrage</span><span class="m">2025 · réalisation Sylvain Bresson · production Le Petit Remorqueur</span></div>
+<div class="row"><span class="t">Fait d'amour · court métrage</span><span class="m">2024 · réalisation Clémence Dirmeikis · production Respiro Production</span></div>
+<div class="row"><span class="t">Doc Littoral, version subaquatique</span><span class="m">2024-2025 · Yellow Shoes Studio, label Mer en commun</span></div>
+<div class="row"><span class="t">Rio Rojo · documentaire</span><span class="m">2023 · réalisation Guillermo Quintero · production Stank et Roméo</span></div>
+<div class="row"><span class="t">Baradoz · documentaire</span><span class="m">2023 · réalisation Hervé Beau · production Vidémo</span></div>
+<div class="row"><span class="t">Les oubliés de l'île · documentaire</span><span class="m">2023 · réalisation Sébastien Cassen · production Saison Cinq</span></div>
+<div class="row"><span class="t">Littoral · émission de la Fête maritime de Brest</span><span class="m">France 3 Bretagne</span></div>
+<div class="row"><span class="t">Poison Lune · court métrage</span><span class="m">réalisation Sébastien Cassen · production One Again et Ribin'Lab</span></div>
+<div class="row"><span class="t">Le petit Tailleur · court métrage</span><span class="m">réalisation Léo Dazin · production Equinok Films, Courts en Betton, Ribin'Lab</span></div>
+<div class="row"><span class="t">The Beach · court métrage</span><span class="m">2016 · réalisation Fanny Fallourd · production Ribin'Lab</span></div>
+<div class="row"><span class="t">La presqu'île aux trésors · institutionnel</span><span class="m">mairie de Plougastel-Daoulas · production Vidémo</span></div>
+<div class="row col"><span class="t">Prestataire étalonnage du COM Breton</span><span class="m">2014-2024 · nombreux courts métrages, clips, documentaires et films institutionnels · Yellow Shoes Studio</span></div>
+<div class="row"><span class="t">Reinz · 29200 · clip</span><span class="m">réalisation Pierre-Alphonse Hamman · Les Films de Rita et Marcel / La Même Prod</span></div>
+<div class="row"><span class="t">François Joncour · Sonar Tape · clip</span><span class="m">réalisation Pit Hamman · Les Films de Rita et Marcel / La Même Prod</span></div>
+<div class="row"><span class="t">La Bête · Danse, danse · clip</span><span class="m">réalisation Léo Dazin</span></div>
+<div class="row"><span class="t">Don Gabo · Boule Dégommé · clip</span><span class="m">réalisation Pit Hamman · Les Films de Rita et Marcel / La Même Prod</span></div>
+<div class="row"><span class="t">Mineson Williams · Batucada · clip</span><span class="m">réalisation</span></div>
+<div class="row"><span class="t">Reinz · Un peu de peine · autres clips · clip</span><span class="m">réalisation</span></div></div></div></details>
+<details class="ligne-serie fil-ligne autres" name="fil" data-fam="autres" id="f34"><summary><span class="nom">Direction de post-production</span><span class="accroche"></span></summary><div class="ouvert"><div class="liste"><div class="row col"><span class="t">Fait d'amour</span><span class="m">2024 · Clémence Dirmeikis · Respiro · montage, post-production complète, versions multiples</span></div>
+<div class="row"><span class="t">Bionico</span><span class="m">2020 · Auxyma · direction de post-production</span></div>
+<div class="row"><span class="t"><a href="https://vimeo.com/390539243">J'arrive</a></span><span class="m">2020 · Respiro Productions · montage et direction de post-production</span></div></div></div></details>
+<details class="ligne-serie fil-ligne autres" name="fil" data-fam="autres" id="f35"><summary><span class="nom">Montage</span><span class="accroche">Chef monteur.</span></summary><div class="ouvert"><div class="liste"><div class="row"><span class="t">Fait d'amour · court métrage</span><span class="m">2024 · réalisation Clémence Dirmeikis · production Respiro Production · montage</span></div>
+<div class="row col"><span class="t">Jusqu'à ce que la mort nous sépare · court métrage</span><span class="m">2015-2016 · réalisation Germain Huard · production 1001 Films / Films en Bretagne, dispositif Estran · Avid, workflow RED 4K Raw, étalonnage</span></div>
+<div class="row"><span class="t">The Beach · court métrage</span><span class="m">2016 · réalisation Fanny Fallourd · production Ribin'Lab · montage, étalonnage, production</span></div>
+<div class="row"><span class="t">J'arrive · court métrage</span><span class="m">2020 · Respiro Productions · co-montage avec Anthony Santoro</span></div></div></div></details>
+<details class="ligne-serie fil-ligne autres" name="fil" data-fam="autres" id="f36"><summary><span class="nom">JRI et chef opérateur</span><span class="accroche"></span></summary><div class="ouvert"><div class="liste"><div class="row col"><span class="t"><a href="https://www.youtube.com/watch?v=Fj8JcmKI0Iw">The Temple · web-documentaire</a></span><span class="m">8 x 6 min, 2016 · réalisation Laurent Le Gall · IRL / Nouvelles écritures France Télévisions</span></div>
+<div class="row"><span class="t">Les 50 ans d'« Un singe en hiver »</span><span class="m">JRI · réalisation Marie-Pierre Farkas · 13H15, France 2</span></div></div></div></details>
+<details class="ligne-serie fil-ligne autres" name="fil" data-fam="autres" id="f37"><summary><span class="nom">Producteur</span><span class="accroche">Président fondateur de l'association Ribin'Lab.</span></summary><div class="ouvert"><div class="liste"><div class="intro"><p>Président fondateur de l'association Ribin'Lab, qui a œuvré pour l'éducation à l'image et aux médias, la production de films et l'organisation d'ateliers et d'événements.</p></div>
+<div class="row"><span class="t">Coproduction de films</span></div>
+<div class="row"><span class="t">Le petit Tailleur</span><span class="m">réalisation Léo Dazin</span></div>
+<div class="row"><span class="t">The Beach</span><span class="m">réalisation Fanny Fallourd</span></div>
+<div class="row"><span class="t">Poison Lune</span><span class="m">réalisation Sébastien Cassen</span></div>
+<div class="row"><span class="t">Vidéoscopium</span><span class="m">réalisation Anthony Santoro</span></div></div></div></details>
+<details class="ligne-serie fil-ligne autres" name="fil" data-fam="autres" id="f38"><summary><span class="nom">Formateur et intervenant</span><span class="accroche">Depuis 2015.</span></summary><div class="ouvert"><div class="liste"><div class="row"><span class="t">IUT de Morlaix</span><span class="m">art : management de projet</span></div>
+<div class="row"><span class="t">BTS Audiovisuel option montage, Lesneven</span><span class="m">étalonnage, DaVinci Resolve, PCP, montage, film de fin d'année</span></div>
+<div class="row"><span class="t">IUT Journalisme de Lannion</span><span class="m">éducation à l'image</span></div>
+<div class="row"><span class="t">MJC, UFFEJ / ARTE</span><span class="m">éducation à l'image et aux médias</span></div>
+<div class="row"><span class="t">Lycée de Morlaix, lycée et collège</span><span class="m">médias et métiers de l'information et de la communication</span></div>
+<div class="row"><span class="t">Formation professionnelle « production de fiction courte »</span><span class="m">3 semaines : scénario, production, juridique, financier</span></div>
+<div class="row"><span class="t">Ribin'Lab</span><span class="m">formation à l'éducation à l'image, accompagnement de premiers films</span></div>
+<div class="row"><span class="t">IUT GACO</span><span class="m">management de projet créatif</span></div>
+<div class="row col"><span class="t">Collège Saint-Augustin, Morlaix</span><span class="m">25 février 2022 · projection de J'arrive devant les élèves de 3e, suivie d'un échange · <a href="https://www.ecmorlaix.fr/actualites/college-st-augustin-bertrand-basset-invite-par-les-3emes/">article du collège</a></span></div></div></div></details>
+<details class="ligne-serie fil-ligne autres" name="fil" data-fam="autres" id="f39"><summary><span class="nom">Projets d'éducation à l'image</span><span class="accroche"></span></summary><div class="ouvert"><div class="liste"><div class="row"><span class="t">Ribin'Lab · président fondateur</span><span class="m">2016-2022 · laboratoire de réalisation et d'écriture, premiers films, studio partagé à Lanmeur · réseau RAPACE, 53 associations, 30 films aidés par an</span></div>
+<div class="row"><span class="t">La Maison de l'Image, Pays de Morlaix</span><span class="m">2017-2020 · lieu ressource éducation aux médias · incubateur ESS TAG 29 / ADESS</span></div></div></div></details>
+<details class="ligne-serie fil-ligne autres" name="fil" data-fam="autres" id="f40"><summary><span class="nom">Engagements</span><span class="accroche"></span></summary><div class="ouvert"><div class="liste"><div class="row"><span class="t">Cinéma La Salamandre, Morlaix · co-président</span><span class="m">2019-2026 · passage de 1 à 3 salles, 15 salariés</span></div>
+<div class="row"><span class="t">SEW, Manufacture des tabacs, Morlaix · co-président</span><span class="m">2019-2026</span></div>
+<div class="row"><span class="t">Films en Bretagne · bureau, trésorier, collège auteurs-réalisateurs</span><span class="m">2021-2022 · négociation COM et FACCA avec la Région</span></div>
+<div class="row"><span class="t">KUB · conseil d'administration</span><span class="m">2015-2016</span></div>
+<div class="row"><span class="t">Doc à Billy · trésorier</span><span class="m">2003-2005</span></div>
+</div></div></details>
+<details class="ligne-serie fil-ligne autres" name="fil" data-fam="autres" id="f41"><summary><span class="nom">Formations et accompagnements</span><span class="accroche"></span></summary><div class="ouvert"><div class="liste"><div class="row"><span class="t">Workshop LESS IS MORE</span><span class="m">2020 · Groupe Ouest</span></div>
+<div class="row"><span class="t">Lauréat du concours de scénario ESTRAN 7</span><span class="m">2019 · Films en Bretagne · accompagnement Groupe Ouest Développement</span></div>
+<div class="row"><span class="t">Production de fiction courte</span><span class="m">2015 · Films en Bretagne · 3 semaines</span></div>
+<div class="row"><span class="t">Étalonneur numérique sur DaVinci Resolve</span><span class="m">2015 · Vidéo Design / Courts On · 3 semaines</span></div>
+<div class="row"><span class="t">Éclairer pour le documentaire</span><span class="m">2012 · INA Formation</span></div>
+</div></div></details>
+</div>
 </main>
-<footer><div class="wrap"><span>Bertrand Basset, photographe &amp; réalisateur, Carantec</span><span class="liens"><a href="a-propos.html">À propos</a><a href="autres-travaux.html">Autres travaux</a><a href="index.html#ecrire">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="https://www.instagram.com/bertrandbasset/">Instagram</a><a href="https://www.linkedin.com/in/bertrand-basset-359790b3/">LinkedIn</a><a href="https://www.youtube.com/@bertrandbasset">YouTube</a><a href="https://vimeo.com/bertrandbasset">Vimeo</a></span></div></footer>
-<script src="compteur.js?v=1795260553" defer></script>
+<section class="wrap ecrire">
+  <div><h2 id="ecrire">Écrire</h2><p class="deux">Dites-moi en deux lignes ce que vous imaginez. <span>Je réponds avec une proposition et un devis.</span></p></div>
+  <form id="devis">
+    <label class="champ"><span class="etiq">Votre nom</span><input type="text" name="nom" autocomplete="name" required></label>
+    <label class="champ"><span class="etiq">Votre e-mail</span><input type="email" name="email" autocomplete="email" required></label>
+    <label class="champ"><span class="etiq">Votre idée, en deux lignes</span><textarea name="message" rows="3"></textarea></label>
+    <label class="piege" aria-hidden="true">Ne pas remplir<input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+    <button class="bouton" type="submit">Envoyer la demande</button>
+    <p class="retour" role="status" aria-live="polite"></p>
+  </form>
+</section>
+<div class="wrap">
+</div>
+<!--PIED-->
+<script src="serie.js"></script>
+<script>
+/* envoi : la demande est enregistrée et le studio reçoit un mail (fonction Supabase « devis-demande ») */
+var DEVIS = 'https://suecslynruuputmujudg.supabase.co/functions/v1/devis-demande';
+document.getElementById('devis').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = this, bouton = f.querySelector('button'), retour = f.querySelector('.retour');
+  var envoi = { projet: '', nom: f.nom.value, email: f.email.value, message: f.message.value, site: f.site.value, page: location.host + location.pathname };
+  bouton.disabled = true; bouton.textContent = 'Envoi…'; retour.textContent = '';
+  fetch(DEVIS, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(envoi) })
+    .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+    .then(function (r) {
+      if (!r.ok || !r.d.recu) throw new Error(r.d.error || '');
+      f.innerHTML = '<p class="merci">Merci, votre demande est bien partie. <span>Je vous réponds très vite.</span></p>';
+    })
+    .catch(function (err) {
+      bouton.disabled = false; bouton.textContent = 'Envoyer la demande';
+      retour.textContent = (err.message || 'L\u2019envoi n\u2019a pas abouti.') + ' Vous pouvez aussi écrire à bertrandbassetstudio@gmail.com.';
+    });
+});
+
+/* le filtre, et les vidéos qui ne chargent qu'à l'ouverture de leur ligne */
+(function(){
+  var lignes=[].slice.call(document.querySelectorAll('.fil-ligne')), boutons=[].slice.call(document.querySelectorAll('.filtre button'));
+  function filtrer(fam){
+    lignes.forEach(function(l){ var vu=!fam||l.dataset.fam===fam; l.hidden=!vu; if(!vu) l.open=false; });
+    boutons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.fam===fam)); });
+    try{ history.replaceState(null,'',fam?'#'+fam:location.pathname); }catch(e){}
+  }
+  boutons.forEach(function(b){ b.addEventListener('click', function(){ filtrer(b.getAttribute('aria-pressed')==='true' ? '' : b.dataset.fam); }); });
+  var depart=location.hash.slice(1); if(boutons.some(function(b){ return b.dataset.fam && b.dataset.fam===depart; })) filtrer(depart);
+  lignes.forEach(function(l){ l.addEventListener('toggle', function(){
+    [].forEach.call(l.querySelectorAll('iframe[data-src]'), function(f){ if(l.open){ if(!f.src) f.src=f.dataset.src; } else f.removeAttribute('src'); });
+    if(l.open && !l.querySelector('.visionneuse')) l.scrollIntoView({behavior:'smooth',block:'start'});
+  }); });
+})();
+</script>
 </body></html>
