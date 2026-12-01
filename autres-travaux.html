@@ -7,6 +7,11 @@
 <style>
 /* MAQUETTE DU FIL (21 nov. 2026) : ces règles ne servent qu'à fil.html tant que l'idée n'est pas validée. */
 .fil-tete .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 30px; padding-bottom: 30px; }
+/* retour au studio (demande de Bertrand, 1er déc. 2026) : même bouton que « Demander un devis » sur les pages de série */
+.fil-tete .studio { font-weight: 400; font-size: 11.5px; letter-spacing: .24em; text-transform: uppercase; padding: 11px 16px 10px; border: 1px solid var(--encre); white-space: nowrap; text-decoration: none; transition: background .25s, color .25s; }
+.fil-tete .studio:hover { background: var(--encre); color: var(--papier); }
+.fil-tete .studio .court { display: none; }
+@media (max-width: 700px) { .fil-tete .studio { font-size: 11px; letter-spacing: .18em; padding: 9px 14px 8px; } .fil-tete .studio .long { display: none; } .fil-tete .studio .court { display: inline; } }
 .filtre { display: flex; flex-wrap: wrap; gap: 12px 30px; margin: clamp(22px, 3vw, 36px) 0 clamp(18px, 2.4vw, 28px); }
 .filtre button { font: inherit; font-weight: 400; font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; background: none; border: 0; border-bottom: 1px solid transparent; padding: 0 0 5px; color: var(--gris); cursor: pointer; }
 .filtre button:hover, .filtre a:hover { color: var(--encre); }
@@ -37,7 +42,7 @@
 @media (max-width: 760px) { .fil-ligne summary { grid-template-columns: minmax(0, 1fr) auto; } }
 </style></head><body>
 
-<div class="bandeau fil-tete"><div class="wrap"><a class="marque" href="index.html" title="Accueil"><img src="assets/logo-b.svg" alt=""><span>Bertrand Basset</span></a></div></div>
+<div class="bandeau fil-tete"><div class="wrap"><a class="marque" href="index.html" title="Accueil"><img src="assets/logo-b.svg" alt=""><span>Bertrand Basset</span></a><a class="studio" href="index.html"><span class="long">Revenir au studio</span><span class="court">Le studio</span></a></div></div>
 <main class="wrap">
 <div class="tete" id="actus"><h2>Autres travaux</h2></div>
 <div class="filtre" role="group" aria-label="Filtrer le fil">
