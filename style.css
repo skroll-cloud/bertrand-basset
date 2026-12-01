@@ -169,6 +169,11 @@ h1.oeuvre::before { content: "«\00a0"; } h1.oeuvre::after { content: "\00a0»";
 .plus .corps { padding: 6px 0 30px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; max-width: 36em; }
 .plus .corps p { margin: 0 0 1em; }
 .plus .corps .row .t { font-size: 18px; }
+/* 1er déc. 2026 (demande de Bertrand) : sur les pages de série, le texte est replié sous les photos, dans « La démarche » */
+.chapo + .stage { margin-top: clamp(32px, 5vw, 64px); }
+.stage + .plus { border-top: 1px solid var(--filet); }
+.plus .corps .intro { margin: 0; max-width: none; font-size: inherit; line-height: inherit; }
+
 .vbar { display: flex; gap: 12px 44px; flex-wrap: wrap; align-items: center; margin: clamp(28px, 4vw, 48px) 0 0; font-weight: 400; font-size: 11.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--gris); }
 .vbar button { font: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; border-bottom: 1px solid transparent; color: var(--gris); padding: 0 0 4px; margin: 0 0 0 16px; cursor: pointer; }
 .vbar .vg:first-child button:first-child { margin-left: 0; }
