@@ -5,7 +5,7 @@
 :root { --papier: #f8f7f3; --encre: #0a0a0a; --gris: #8b8a85; --filet: #e2e0d9; --rouge: #c41e1e; --scene: #0a0a0a;
   --marge: clamp(20px, 5vw, 72px); --sans: "IBM Plex Sans", system-ui, sans-serif; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html:focus-within { scroll-behavior: smooth; }  /* pas « html » seul : le défilement doux annule l'arrivée sur une ancre (#series) quand on vient d'une autre page (1er déc. 2026) */
 body { margin: 0; font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.65; color: var(--encre); background: var(--papier); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--filet); transition: border-color .2s; }
 a:hover { border-bottom-color: var(--rouge); }
