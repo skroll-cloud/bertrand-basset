@@ -93,6 +93,15 @@ h2 span { color: var(--gris); }
 .payer { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; font-size: 14px; }
 .payer a { color: var(--encre); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .payer a.ecrire { color: var(--gris); }
+/* 1er déc. 2026 (Bertrand) : sous « Film mémoire », un exemple replié, le film d'Ernest L'Hour (le même que dans la page Réalisateur) */
+.offres .exemple { margin-top: 14px; font-size: 14px; }
+.offres .exemple summary { list-style: none; cursor: pointer; color: var(--encre); }
+.offres .exemple summary::-webkit-details-marker { display: none; }
+.offres .exemple summary b { font-weight: 400; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.offres .exemple[open] summary b { text-decoration: none; color: var(--rouge); }
+.offres .exemple summary span { display: block; color: var(--gris); margin-top: 4px; font-size: 12.5px; letter-spacing: .04em; }
+.offres .exemple .video { aspect-ratio: 16 / 9; width: 100%; border: 0; background: #000; display: block; margin-top: 14px; }
+.offres .exemple .legende { margin: 10px 0 0; color: var(--gris); font-size: 13.5px; line-height: 1.5; }
 .cadeau .choix { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .cadeau .choix .bouton { font-size: 11px; white-space: normal; text-align: left; }
 .decouvrir { margin: clamp(32px, 5vw, 64px) 0 0; padding-top: clamp(24px, 3vw, 40px); border-top: 1px solid var(--encre); }
