@@ -1,18 +1,19 @@
 /* lecteur de série : une image à la fois, flèches, son quand l'entretien existe.
    Plusieurs lecteurs peuvent vivre sur une page ; dans une ligne dépliable, le lecteur ne charge qu'à l'ouverture.
    Depuis le 30 nov. 2026 : toucher une photo l'ouvre en plein écran, dans une marie-louise blanche (demande de Bertrand :
-   « ce que je vends, c'est de la photo »). Vaut pour les lecteurs de série et pour toute image placée dans un [data-agrandir]. */
+   « ce que je vends, c'est de la photo »). Vaut pour les lecteurs de série et pour toute image placée dans un [data-agrandir].
+   1er déc. 2026 (Bertrand) : fond blanc uni, sans filet ni fond crème ; un toucher à droite ou à gauche de la photo passe à la suivante ou à la précédente. */
 (function(){
 var actif=null;
 
 /* ---- plein écran ---- */
 var CSS='html.agrandi{overflow:hidden}'
 +'[data-agrandir] img,.visionneuse .img img{cursor:zoom-in}'
-+'.agrandir{position:fixed;inset:0;z-index:1000;background:var(--papier,#f8f7f3);color:var(--encre,#0a0a0a);display:flex;align-items:center;justify-content:center;padding:clamp(14px,3vw,40px);touch-action:pan-y;-webkit-user-select:none;user-select:none}'
++'.agrandir{position:fixed;inset:0;z-index:1000;background:#fff;color:var(--encre,#0a0a0a);display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,56px);touch-action:pan-y;-webkit-user-select:none;user-select:none}'
 +'.agrandir[hidden]{display:none}'
 +'.agrandir figure{margin:0;display:flex;flex-direction:column;align-items:center;max-width:100%}'
-+'.agrandir .cadre{background:#fff;padding:clamp(12px,3.4vw,46px);box-shadow:0 0 0 1px rgba(10,10,10,.14),0 40px 70px -40px rgba(0,0,0,.35);line-height:0}'
-+'.agrandir img{display:block;width:auto;height:auto;max-width:calc(100vw - 2*clamp(14px,3vw,40px) - 2*clamp(12px,3.4vw,46px));max-height:calc(100vh - 2*clamp(14px,3vw,40px) - 2*clamp(12px,3.4vw,46px) - 58px);object-fit:contain;transition:opacity .35s}'
++'.agrandir .cadre{line-height:0}'
++'.agrandir img{display:block;width:auto;height:auto;max-width:calc(100vw - 2*clamp(16px,4vw,56px));max-height:calc(100vh - 2*clamp(16px,4vw,56px) - 58px);object-fit:contain;transition:opacity .35s}'
 +'.agrandir figcaption{margin-top:16px;font:300 14px/1.5 var(--sans,"IBM Plex Sans",system-ui,sans-serif);display:flex;gap:18px;align-items:baseline;max-width:100%;min-height:22px}'
 +'.agrandir .cap span{color:var(--gris,#8b8a85)}'
 +'.agrandir .cnt{font-weight:400;font-size:11px;letter-spacing:.24em;color:var(--gris,#8b8a85);white-space:nowrap}'
@@ -20,8 +21,7 @@ var CSS='html.agrandi{overflow:hidden}'
 +'.agrandir button:hover{opacity:1}'
 +'.agrandir .fermer{top:6px;right:8px;font-size:38px}'
 +'.agrandir .av{left:2px;top:50%;transform:translateY(-50%)}.agrandir .ap{right:2px;top:50%;transform:translateY(-50%)}'
-+'@media(max-width:700px){.agrandir .av,.agrandir .ap{display:none}.agrandir .cadre{padding:clamp(10px,3vw,16px)}}'
-+'.shozo .agrandir{background:#2e3620;color:#ece9df}.shozo .agrandir .cap span,.shozo .agrandir .cnt{color:#b9b6a6}.shozo .agrandir .cadre{box-shadow:0 40px 70px -40px rgba(0,0,0,.6)}'
++'@media(max-width:700px){.agrandir .av,.agrandir .ap{display:none}}'
 +'.visionneuse .legende .agr{font:inherit;font-weight:400;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;background:none;border:0;color:var(--gris);cursor:pointer;padding:4px 0 0;margin-left:18px;white-space:nowrap}';
 var L,liste=[],idx=0,retour=null,jetonL=0;
 function creer(){
@@ -33,7 +33,7 @@ function creer(){
   L.querySelector('.fermer').onclick=function(e){e.stopPropagation();fermer()};
   L.querySelector('.av').onclick=function(e){e.stopPropagation();aller(-1)};
   L.querySelector('.ap').onclick=function(e){e.stopPropagation();aller(1)};
-  L.addEventListener('click',function(e){if(!e.target.closest('.cadre'))fermer()});
+  L.addEventListener('click',function(e){var c=e.target.closest('.cadre');if(c){if(liste.length>1)aller(e.clientX<innerWidth/2?-1:1)}else if(!e.target.closest('figcaption'))fermer()});
   var x0=null,y0=null;
   L.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
   L.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)aller(dx<0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx)*1.5)fermer()},{passive:true});
