@@ -212,10 +212,9 @@
     <div id="lignes">
       <div class="ligne">
         <div class="q"><label>Photo</label><select name="photo"><option value="1" selected>n° 1 · ta favorite</option><option value="2">n° 2</option><option value="2 bis">n° 2 bis</option><option value="4">n° 4</option><option value="5">n° 5</option><option value="5 bis">n° 5 bis</option><option value="7">n° 7</option><option value="8">n° 8</option><option value="10">n° 10</option></select></div>
-        <div class="q"><label>Format</label><select name="format"><option value="10 × 15">10 × 15 cm</option><option value="13 × 18">13 × 18 cm</option><option value="15 × 20">15 × 20 cm</option><option value="16 × 20">16 × 20 cm</option><option value="18 × 24">18 × 24 cm</option><option value="20 × 20">20 × 20 cm</option><option value="A4">A4, 21 × 29,7 cm</option><option value="20 × 30">20 × 30 cm</option><option value="24 × 30">24 × 30 cm</option><option value="30 × 30">30 × 30 cm</option><option value="30 × 40">30 × 40 cm</option><option value="A3">A3, 29,7 × 42 cm</option><option value="30 × 45">30 × 45 cm</option><option value="40 × 40">40 × 40 cm</option><option value="40 × 50">40 × 50 cm</option></select></div>
-        <div class="q"><label>Papier</label><select name="papier"><option value="brillant">Brillant classique</option><option value="fineart">Fine art</option></select></div>
+        <div class="q"><label>Papier et format</label><select name="choix"></select><input type="hidden" name="papier"><input type="hidden" name="format"></div>
         <div class="q"><label>Cadre</label><select name="cadre"><option value="non">Sans cadre</option><option value="alu">Encadré, alu noir</option></select></div>
-        <div class="q"><label>Quantité</label><select name="quantite"><option>1</option><option>2</option><option>3</option></select></div>
+        <div class="q"><label>Quantité</label><select name="quantite"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
         <button type="button" class="retirer" title="Retirer cette ligne" aria-label="Retirer cette ligne">×</button>
       </div>
     </div>
@@ -320,35 +319,29 @@ window.LIVRAISON = {"slug": "marie-a61ab945", "prenom": "Marie", "email": "marie
 
   /* la commande de tirages : plusieurs lignes */
   var lignes = document.getElementById('lignes'), ct = document.getElementById('c-total'), modeleLigne = lignes.firstElementChild.cloneNode(true);
-  /* la photo d'abord, puis le format avec son prix (le moins cher en tête), brillant classique par défaut, fine art et cadre en montée en gamme ; un papier absent dans un format est grisé, jamais changé en douce (décision du 9 déc. 2026) */
+  /* la photo d'abord, puis un seul menu « papier et format » : le brillant classique et ses tailles, puis le fine art et les siennes, chaque ligne avec son prix, la moins chère en tête ; le cadre s'affiche en supplément ; quantité jusqu'à dix (règles de Bertrand, 9 déc. 2026) */
+  var PAPIERS = [['brillant', 'Papier photo brillant classique'], ['fineart', 'Papier fine art']];
   function photoDe(l) { var sp = l.querySelector('[name=photo]'); return (D.photos || []).filter(function (p) { return p.v === sp.value; })[0]; }
-  function minPrix(f) { var g = D.grille[f]; return Math.min(g.brillant ? g.brillant[0] : 1e9, g.fineart ? g.fineart[0] : 1e9); }
-  function formatsDe(l) { var ph = photoDe(l); return ((ph && ph.r && D.ratios[ph.r]) || Object.keys(D.grille)).filter(function (f) { return D.grille[f]; }).sort(function (a, b) { return minPrix(a) - minPrix(b); }); }
-  function nomPapier(v) { return v === 'brillant' ? 'Brillant classique' : 'Fine art'; }
-  function etiquettes(l) {
-    var fs = l.querySelector('[name=format]'), sp = l.querySelector('[name=papier]'), sc = l.querySelector('[name=cadre]'), papier = sp.value;
-    Array.prototype.forEach.call(fs.options, function (o) { var g = D.grille[o.value]; o.textContent = D.formats[o.value] + ' — ' + (g[papier] ? g[papier][0] : minPrix(o.value)) + ' €'; });
-    var g = D.grille[fs.value] || {};
-    Array.prototype.forEach.call(sp.options, function (o) { var pp = g[o.value]; o.disabled = !pp; o.textContent = nomPapier(o.value) + (pp ? ' — ' + pp[0] + ' €' : ' — pas dans ce format'); });
-    var pp = g[papier]; sc.options[0].textContent = 'Sans cadre'; sc.options[1].textContent = 'Encadré, alu noir' + (pp ? ' — ' + pp[1] + ' €' : '');
+  function choixDe(l) { var v = l.querySelector('[name=choix]').value.split('|'); return { papier: v[0], format: v[1], prix: (D.grille[v[1]] || {})[v[0]] }; }
+  function majChoix(l) {
+    var ph = photoDe(l), s = l.querySelector('[name=choix]'), fl = ((ph && ph.r && D.ratios[ph.r]) || Object.keys(D.grille)).filter(function (f) { return D.grille[f]; }), h = '';
+    PAPIERS.forEach(function (p) {
+      var fs = fl.filter(function (f) { return D.grille[f][p[0]]; }).sort(function (a, b) { return D.grille[a][p[0]][0] - D.grille[b][p[0]][0]; });
+      if (fs.length) h += '<optgroup label="' + p[1] + '">' + fs.map(function (f) { return '<option value="' + p[0] + '|' + f + '">' + D.formats[f] + ' — ' + D.grille[f][p[0]][0] + ' €</option>'; }).join('') + '</optgroup>';
+    });
+    s.innerHTML = h; s.selectedIndex = 0; majCadre(l);
   }
-  function majPapier(l, defaut) {
-    var g = D.grille[l.querySelector('[name=format]').value] || {}, sp = l.querySelector('[name=papier]');
-    if (defaut || !g[sp.value]) sp.value = g.brillant ? 'brillant' : 'fineart';
-    etiquettes(l);
+  function majCadre(l) {
+    var c = choixDe(l); l.querySelector('[name=papier]').value = c.papier; l.querySelector('[name=format]').value = c.format;
+    l.querySelector('[name=cadre]').options[1].textContent = 'Encadré, alu noir — + ' + (c.prix ? c.prix[1] - c.prix[0] : 0) + ' €';
   }
-  function majFormats(l) {
-    var fs = l.querySelector('[name=format]'), fl = formatsDe(l);
-    fs.innerHTML = fl.map(function (f) { return '<option value="' + f + '">' + D.formats[f] + '</option>'; }).join('');
-    fs.value = fl[0];
-    majPapier(l, true);
-  }
-  function prixLigne(l) { var g = D.grille[l.querySelector('[name=format]').value], pp = g && g[l.querySelector('[name=papier]').value]; if (!pp) return 0; return (l.querySelector('[name=cadre]').value === 'non' ? pp[0] : pp[1]) * parseInt(l.querySelector('[name=quantite]').value, 10); }
+  function prixLigne(l) { var c = choixDe(l); if (!c.prix) return 0; return (l.querySelector('[name=cadre]').value === 'non' ? c.prix[0] : c.prix[1]) * parseInt(l.querySelector('[name=quantite]').value, 10); }
   function total() { var t = 0; Array.prototype.forEach.call(lignes.children, function (l) { t += prixLigne(l); }); return t; }
   function texteSel(l, n) { var s = l.querySelector('[name=' + n + ']'); return s.options[s.selectedIndex].textContent.trim(); }
-  function detail() { return Array.prototype.map.call(lignes.children, function (l) { return texteSel(l, 'photo') + ' · ' + texteSel(l, 'format') + ' · ' + texteSel(l, 'papier').toLowerCase() + ' · ' + texteSel(l, 'cadre').toLowerCase() + ' · × ' + texteSel(l, 'quantite') + ' = ' + prixLigne(l) + ' €'; }).join('\n'); }
+  function nomPapier(l) { var c = choixDe(l); return (PAPIERS.filter(function (p) { return p[0] === c.papier; })[0] || ['', ''])[1].toLowerCase(); }
+  function detail() { return Array.prototype.map.call(lignes.children, function (l) { return texteSel(l, 'photo') + ' · ' + nomPapier(l) + ' · ' + texteSel(l, 'choix') + ' · ' + texteSel(l, 'cadre').toLowerCase() + ' · × ' + texteSel(l, 'quantite') + ' = ' + prixLigne(l) + ' €'; }).join('\n'); }
   function majTotal() { ct.textContent = total() + ' €'; }
-  function brancher(l) { Array.prototype.forEach.call(l.querySelectorAll('select'), function (el) { el.addEventListener('change', function () { if (el.name === 'photo') majFormats(l); else if (el.name === 'format' || el.name === 'papier') majPapier(l, false); majTotal(); }); }); majFormats(l); l.querySelector('.retirer').addEventListener('click', function () { if (lignes.children.length > 1) { l.remove(); majTotal(); } }); }
+  function brancher(l) { Array.prototype.forEach.call(l.querySelectorAll('select'), function (el) { el.addEventListener('change', function () { if (el.name === 'photo') majChoix(l); else if (el.name === 'choix') majCadre(l); majTotal(); }); }); majChoix(l); l.querySelector('.retirer').addEventListener('click', function () { if (lignes.children.length > 1) { l.remove(); majTotal(); } }); }
   brancher(lignes.firstElementChild);
   document.getElementById('ajouter').addEventListener('click', function () { var l = modeleLigne.cloneNode(true); lignes.appendChild(l); brancher(l); majTotal(); l.querySelector('select').focus(); });
   majTotal();
