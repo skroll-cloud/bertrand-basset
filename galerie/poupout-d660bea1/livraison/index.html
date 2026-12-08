@@ -203,31 +203,13 @@
 <section id="tirages">
   <div class="section"><span class="num">6</span></div>
   <h2>D&#x27;autres tirages ?</h2>
-  <p>Si tu veux un tirage en plus, ou un format plus grand, voici les prix, signés, sur papier photo brillant classique ou sur papier fine art. Les formats proposés suivent le cadrage de chaque photo.</p>
-  <table>
-    <thead><tr><th>Format</th><th class="prix">Papier photo brillant classique<br>nu / encadré</th><th class="prix">Papier fine art<br>nu / encadré</th></tr></thead>
-    <tbody>
-      <tr><td>13 × 18 cm</td><td class="prix">16 / 40 €</td><td class="prix">26 / 50 €</td></tr>
-      <tr><td>15 × 20 cm</td><td class="prix">20 / 45 €</td><td class="prix">30 / 55 €</td></tr>
-      <tr><td>18 × 24 cm</td><td class="prix">26 / 55 €</td><td class="prix">38 / 70 €</td></tr>
-      <tr><td>20 × 20 cm</td><td class="prix">26 / 55 €</td><td class="prix">38 / 70 €</td></tr>
-      <tr><td>A4, 21 × 29,7 cm</td><td class="prix">32 / 65 €</td><td class="prix">42 / 75 €</td></tr>
-      <tr><td>20 × 30 cm</td><td class="prix">—</td><td class="prix">42 / 80 €</td></tr>
-      <tr><td>24 × 30 cm</td><td class="prix">—</td><td class="prix">44 / 80 €</td></tr>
-      <tr><td>30 × 30 cm</td><td class="prix">—</td><td class="prix">46 / 85 €</td></tr>
-      <tr><td>30 × 40 cm</td><td class="prix">—</td><td class="prix">48 / 90 €</td></tr>
-      <tr><td>A3, 29,7 × 42 cm</td><td class="prix">—</td><td class="prix">50 / 100 €</td></tr>
-      <tr><td>30 × 45 cm</td><td class="prix">—</td><td class="prix">52 / 100 €</td></tr>
-      <tr><td>40 × 40 cm</td><td class="prix">—</td><td class="prix">56 / 115 €</td></tr>
-      <tr><td>40 × 50 cm</td><td class="prix">—</td><td class="prix">60 / 120 €</td></tr>
-    </tbody>
-  </table>
+  <p>Si tu veux un tirage en plus, ou un format plus grand : choisis la photo, puis le format, et le prix s&#x27;affiche. Par défaut sur papier photo brillant classique ; tu peux passer sur papier fine art, ou l&#x27;encadrer. Tous signés.</p>
   <p class="note">Tirage pigmentaire signé, sur papier photo brillant classique ou sur papier fine art (coton baryté). Encadré : Nielsen alu noir mat, plein pot, sans passe-partout. À retirer au studio ou au vernissage ; envoi possible, port en plus. TVA non applicable (art. 293 B du CGI).</p>
   <form class="f" data-type="commande" id="commande">
     <div id="lignes">
       <div class="ligne">
         <div class="q"><label>Photo</label><select name="photo"><option value="1">n° 1</option><option value="2">n° 2</option><option value="3">n° 3</option><option value="4">n° 4</option><option value="5">n° 5</option><option value="6" selected>n° 6 · ta favorite</option></select></div>
-        <div class="q"><label>Format</label><select name="format"><option value="13 × 18">13 × 18 cm</option><option value="15 × 20">15 × 20 cm</option><option value="18 × 24">18 × 24 cm</option><option value="20 × 20">20 × 20 cm</option><option value="A4">A4, 21 × 29,7 cm</option><option value="20 × 30">20 × 30 cm</option><option value="24 × 30">24 × 30 cm</option><option value="30 × 30">30 × 30 cm</option><option value="30 × 40">30 × 40 cm</option><option value="A3">A3, 29,7 × 42 cm</option><option value="30 × 45">30 × 45 cm</option><option value="40 × 40">40 × 40 cm</option><option value="40 × 50">40 × 50 cm</option></select></div>
+        <div class="q"><label>Format</label><select name="format"><option value="10 × 15">10 × 15 cm</option><option value="13 × 18">13 × 18 cm</option><option value="15 × 20">15 × 20 cm</option><option value="16 × 20">16 × 20 cm</option><option value="18 × 24">18 × 24 cm</option><option value="20 × 20">20 × 20 cm</option><option value="A4">A4, 21 × 29,7 cm</option><option value="20 × 30">20 × 30 cm</option><option value="24 × 30">24 × 30 cm</option><option value="30 × 30">30 × 30 cm</option><option value="30 × 40">30 × 40 cm</option><option value="A3">A3, 29,7 × 42 cm</option><option value="30 × 45">30 × 45 cm</option><option value="40 × 40">40 × 40 cm</option><option value="40 × 50">40 × 50 cm</option></select></div>
         <div class="q"><label>Papier</label><select name="papier"><option value="brillant">Brillant classique</option><option value="fineart">Fine art</option></select></div>
         <div class="q"><label>Cadre</label><select name="cadre"><option value="non">Sans cadre</option><option value="alu">Encadré, alu noir</option></select></div>
         <div class="q"><label>Quantité</label><select name="quantite"><option>1</option><option>2</option><option>3</option></select></div>
@@ -257,7 +239,7 @@
 </div>
 
 <script>
-window.LIVRAISON = {"slug": "poupout-d660bea1", "prenom": "Poupout", "email": "danguylouis@yahoo.fr", "url": "https://suecslynruuputmujudg.supabase.co/functions/v1/shozo-formulaires", "grille": {"13 × 18": {"brillant": [16, 40], "fineart": [26, 50]}, "15 × 20": {"brillant": [20, 45], "fineart": [30, 55]}, "18 × 24": {"brillant": [26, 55], "fineart": [38, 70]}, "20 × 20": {"brillant": [26, 55], "fineart": [38, 70]}, "A4": {"brillant": [32, 65], "fineart": [42, 75]}, "20 × 30": {"brillant": null, "fineart": [42, 80]}, "24 × 30": {"brillant": null, "fineart": [44, 80]}, "30 × 30": {"brillant": null, "fineart": [46, 85]}, "30 × 40": {"brillant": null, "fineart": [48, 90]}, "A3": {"brillant": null, "fineart": [50, 100]}, "30 × 45": {"brillant": null, "fineart": [52, 100]}, "40 × 40": {"brillant": null, "fineart": [56, 115]}, "40 × 50": {"brillant": null, "fineart": [60, 120]}}, "formats": {"13 × 18": "13 × 18 cm", "15 × 20": "15 × 20 cm", "18 × 24": "18 × 24 cm", "20 × 20": "20 × 20 cm", "A4": "A4, 21 × 29,7 cm", "20 × 30": "20 × 30 cm", "24 × 30": "24 × 30 cm", "30 × 30": "30 × 30 cm", "30 × 40": "30 × 40 cm", "A3": "A3, 29,7 × 42 cm", "30 × 45": "30 × 45 cm", "40 × 40": "40 × 40 cm", "40 × 50": "40 × 50 cm"}, "ratios": {"carré": ["20 × 20", "30 × 30", "40 × 40"], "4:5": ["24 × 30", "40 × 50"], "3:4": ["15 × 20", "18 × 24", "30 × 40"], "A": ["13 × 18", "A4", "A3"], "2:3": ["20 × 30", "30 × 45"]}, "photos": [{"v": "1", "r": "2:3"}, {"v": "2", "r": "2:3"}, {"v": "3", "r": "2:3"}, {"v": "4", "r": "2:3"}, {"v": "5", "r": "carré"}, {"v": "6", "r": "2:3"}], "juridique": "Je soussigné autorise Bertrand Basset, photographe-auteur à Carantec, à utiliser les portraits réalisés de moi au studio de Carantec en octobre 2026 pour la série Shōzō, pour les usages cochés ci-dessus, à titre gratuit, en tout pays, pour une durée de dix ans. Les images ne seront ni vendues à des tiers ni utilisées dans un contexte qui porterait atteinte à ma dignité ou à ma vie privée. Je peux retirer cette autorisation à tout moment pour les usages à venir, par simple e-mail. Je garde le droit d'utiliser mes photos pour moi, comme je veux.", "hd": [], "zip": "poupout-portraits.zip"};
+window.LIVRAISON = {"slug": "poupout-d660bea1", "prenom": "Poupout", "email": "danguylouis@yahoo.fr", "url": "https://suecslynruuputmujudg.supabase.co/functions/v1/shozo-formulaires", "grille": {"10 × 15": {"brillant": [14, 35], "fineart": [22, 45]}, "13 × 18": {"brillant": [16, 40], "fineart": [26, 50]}, "15 × 20": {"brillant": [20, 45], "fineart": [30, 55]}, "16 × 20": {"brillant": [20, 45], "fineart": [30, 55]}, "18 × 24": {"brillant": [26, 55], "fineart": [38, 70]}, "20 × 20": {"brillant": [26, 55], "fineart": [38, 70]}, "A4": {"brillant": [32, 65], "fineart": [42, 75]}, "20 × 30": {"brillant": [32, 65], "fineart": [42, 80]}, "24 × 30": {"brillant": [32, 65], "fineart": [44, 80]}, "30 × 30": {"brillant": null, "fineart": [46, 85]}, "30 × 40": {"brillant": null, "fineart": [48, 90]}, "A3": {"brillant": null, "fineart": [50, 100]}, "30 × 45": {"brillant": null, "fineart": [52, 100]}, "40 × 40": {"brillant": null, "fineart": [56, 115]}, "40 × 50": {"brillant": null, "fineart": [60, 120]}}, "formats": {"10 × 15": "10 × 15 cm", "13 × 18": "13 × 18 cm", "15 × 20": "15 × 20 cm", "16 × 20": "16 × 20 cm", "18 × 24": "18 × 24 cm", "20 × 20": "20 × 20 cm", "A4": "A4, 21 × 29,7 cm", "20 × 30": "20 × 30 cm", "24 × 30": "24 × 30 cm", "30 × 30": "30 × 30 cm", "30 × 40": "30 × 40 cm", "A3": "A3, 29,7 × 42 cm", "30 × 45": "30 × 45 cm", "40 × 40": "40 × 40 cm", "40 × 50": "40 × 50 cm"}, "ratios": {"carré": ["20 × 20", "30 × 30", "40 × 40"], "4:5": ["16 × 20", "24 × 30", "40 × 50"], "3:4": ["15 × 20", "18 × 24", "30 × 40"], "A": ["13 × 18", "A4", "A3"], "2:3": ["10 × 15", "20 × 30", "30 × 45"]}, "photos": [{"v": "1", "r": "2:3"}, {"v": "2", "r": "2:3"}, {"v": "3", "r": "2:3"}, {"v": "4", "r": "2:3"}, {"v": "5", "r": "carré"}, {"v": "6", "r": "2:3"}], "juridique": "Je soussigné autorise Bertrand Basset, photographe-auteur à Carantec, à utiliser les portraits réalisés de moi au studio de Carantec en octobre 2026 pour la série Shōzō, pour les usages cochés ci-dessus, à titre gratuit, en tout pays, pour une durée de dix ans. Les images ne seront ni vendues à des tiers ni utilisées dans un contexte qui porterait atteinte à ma dignité ou à ma vie privée. Je peux retirer cette autorisation à tout moment pour les usages à venir, par simple e-mail. Je garde le droit d'utiliser mes photos pour moi, comme je veux.", "hd": [], "zip": "poupout-portraits.zip"};
 (function () {
   var D = window.LIVRAISON, url = D.url, KEY = 'shozo:' + D.slug + ':';
 
@@ -335,22 +317,35 @@ window.LIVRAISON = {"slug": "poupout-d660bea1", "prenom": "Poupout", "email": "d
 
   /* la commande de tirages : plusieurs lignes */
   var lignes = document.getElementById('lignes'), ct = document.getElementById('c-total'), modeleLigne = lignes.firstElementChild.cloneNode(true);
-  /* les formats proposés suivent le cadrage de la photo choisie (D.ratios) et le papier (le brillant n'existe que dans les petits formats) */
+  /* la photo d'abord, puis le format avec son prix (le moins cher en tête), brillant classique par défaut, fine art et cadre en montée en gamme ; un papier absent dans un format est grisé, jamais changé en douce (décision du 9 déc. 2026) */
+  function photoDe(l) { var sp = l.querySelector('[name=photo]'); return (D.photos || []).filter(function (p) { return p.v === sp.value; })[0]; }
+  function minPrix(f) { var g = D.grille[f]; return Math.min(g.brillant ? g.brillant[0] : 1e9, g.fineart ? g.fineart[0] : 1e9); }
+  function formatsDe(l) { var ph = photoDe(l); return ((ph && ph.r && D.ratios[ph.r]) || Object.keys(D.grille)).filter(function (f) { return D.grille[f]; }).sort(function (a, b) { return minPrix(a) - minPrix(b); }); }
+  function nomPapier(v) { return v === 'brillant' ? 'Brillant classique' : 'Fine art'; }
+  function etiquettes(l) {
+    var fs = l.querySelector('[name=format]'), sp = l.querySelector('[name=papier]'), sc = l.querySelector('[name=cadre]'), papier = sp.value;
+    Array.prototype.forEach.call(fs.options, function (o) { var g = D.grille[o.value]; o.textContent = D.formats[o.value] + ' — ' + (g[papier] ? g[papier][0] : minPrix(o.value)) + ' €'; });
+    var g = D.grille[fs.value] || {};
+    Array.prototype.forEach.call(sp.options, function (o) { var pp = g[o.value]; o.disabled = !pp; o.textContent = nomPapier(o.value) + (pp ? ' — ' + pp[0] + ' €' : ' — pas dans ce format'); });
+    var pp = g[papier]; sc.options[0].textContent = 'Sans cadre'; sc.options[1].textContent = 'Encadré, alu noir' + (pp ? ' — ' + pp[1] + ' €' : '');
+  }
+  function majPapier(l, defaut) {
+    var g = D.grille[l.querySelector('[name=format]').value] || {}, sp = l.querySelector('[name=papier]');
+    if (defaut || !g[sp.value]) sp.value = g.brillant ? 'brillant' : 'fineart';
+    etiquettes(l);
+  }
   function majFormats(l) {
-    var sp = l.querySelector('[name=photo]'), spap = l.querySelector('[name=papier]'), fs = l.querySelector('[name=format]'), avant = fs.value;
-    var ph = (D.photos || []).filter(function (p) { return p.v === sp.value; })[0];
-    function liste(papier) { return ((ph && ph.r && D.ratios[ph.r]) || Object.keys(D.grille)).filter(function (f) { return D.grille[f] && D.grille[f][papier]; }); }
-    var fl = liste(spap.value);
-    if (!fl.length) { spap.value = 'fineart'; fl = liste('fineart'); }
+    var fs = l.querySelector('[name=format]'), fl = formatsDe(l);
     fs.innerHTML = fl.map(function (f) { return '<option value="' + f + '">' + D.formats[f] + '</option>'; }).join('');
-    if (fl.indexOf(avant) >= 0) fs.value = avant;
+    fs.value = fl[0];
+    majPapier(l, true);
   }
   function prixLigne(l) { var g = D.grille[l.querySelector('[name=format]').value], pp = g && g[l.querySelector('[name=papier]').value]; if (!pp) return 0; return (l.querySelector('[name=cadre]').value === 'non' ? pp[0] : pp[1]) * parseInt(l.querySelector('[name=quantite]').value, 10); }
   function total() { var t = 0; Array.prototype.forEach.call(lignes.children, function (l) { t += prixLigne(l); }); return t; }
   function texteSel(l, n) { var s = l.querySelector('[name=' + n + ']'); return s.options[s.selectedIndex].textContent.trim(); }
   function detail() { return Array.prototype.map.call(lignes.children, function (l) { return texteSel(l, 'photo') + ' · ' + texteSel(l, 'format') + ' · ' + texteSel(l, 'papier').toLowerCase() + ' · ' + texteSel(l, 'cadre').toLowerCase() + ' · × ' + texteSel(l, 'quantite') + ' = ' + prixLigne(l) + ' €'; }).join('\n'); }
   function majTotal() { ct.textContent = total() + ' €'; }
-  function brancher(l) { Array.prototype.forEach.call(l.querySelectorAll('select'), function (el) { el.addEventListener('change', function () { if (el.name === 'photo' || el.name === 'papier') majFormats(l); majTotal(); }); }); majFormats(l); l.querySelector('.retirer').addEventListener('click', function () { if (lignes.children.length > 1) { l.remove(); majTotal(); } }); }
+  function brancher(l) { Array.prototype.forEach.call(l.querySelectorAll('select'), function (el) { el.addEventListener('change', function () { if (el.name === 'photo') majFormats(l); else if (el.name === 'format' || el.name === 'papier') majPapier(l, false); majTotal(); }); }); majFormats(l); l.querySelector('.retirer').addEventListener('click', function () { if (lignes.children.length > 1) { l.remove(); majTotal(); } }); }
   brancher(lignes.firstElementChild);
   document.getElementById('ajouter').addEventListener('click', function () { var l = modeleLigne.cloneNode(true); lignes.appendChild(l); brancher(l); majTotal(); l.querySelector('select').focus(); });
   majTotal();
