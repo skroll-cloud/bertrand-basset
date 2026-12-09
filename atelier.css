@@ -276,3 +276,7 @@ p.clients .etiq { display: block; margin-bottom: 8px; color: var(--encre); }
 .video.boucle { aspect-ratio: 21 / 9; }
 .video.boucle video { opacity: 1; }
 .video.grand { aspect-ratio: 16 / 9; }
+/* 10 déc. (nuit) : sur iPhone, Safari déformait les images-éléments de flex ; chaque image est dans une boîte de hauteur fixe */
+.carrousel { align-items: flex-start; }
+.carrousel > .d { flex: 0 0 auto; height: clamp(360px, 42vw, 680px); scroll-snap-align: start; display: block; }
+.carrousel > .d img { height: 100%; width: auto; max-width: none; display: block; flex: none; }
