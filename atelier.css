@@ -272,3 +272,4 @@ p.clients .etiq { display: block; margin-bottom: 8px; color: var(--encre); }
 .marque { align-items: flex-start; }
 .marque img { margin-top: -7px; }
 .marque span { gap: 4px; line-height: 1.2; }
+.video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
