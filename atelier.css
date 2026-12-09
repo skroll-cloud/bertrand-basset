@@ -268,3 +268,7 @@ figure.une figcaption { margin-top: 10px; font-size: 11.5px; letter-spacing: .24
 .wrap.info span { color: var(--gris); white-space: nowrap; }
 p.clients { margin-top: 26px; font-size: 14px; line-height: 1.7; color: var(--gris); }
 p.clients .etiq { display: block; margin-bottom: 8px; color: var(--encre); }
+/* 10 déc. (nuit) : le logotype s'aligne sur la ligne « Atelier Basset », la baseline vient dessous */
+.marque { align-items: flex-start; }
+.marque img { margin-top: -7px; }
+.marque span { gap: 4px; line-height: 1.2; }
