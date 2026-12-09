@@ -256,7 +256,9 @@ window.LIVRAISON = {"slug": "carine-907035ed", "prenom": "Carine", "email": "car
 
   /* mémoire locale de chaque formulaire, et envoi */
   function libelle(f, k) { var el = f.elements[k]; var n = el && el.length !== undefined && !el.tagName ? el[0] : el; var q = n && n.closest ? n.closest('.q') : null; var l = q ? q.querySelector('label[for], .lab, label') : null; return l ? l.textContent.trim() : k; }
-  function lire(f) { var o = {}, lib = {}; new FormData(f).forEach(function (v, k) { if (k === 'signature') return; o[k] = o[k] ? o[k] + ' ; ' + v : v; lib[k] = libelle(f, k); }); o.libelles = lib; return o; }
+  /* un bouton coché part avec son texte lisible (« vendredi 18 décembre, 18 h »), pas sa valeur (« 1 ») */
+  function texte(f, k, v) { var els = f.querySelectorAll('[name="' + k + '"]'); for (var i = 0; i < els.length; i++) { var e = els[i]; if ((e.type === 'radio' || e.type === 'checkbox') && e.checked && e.value === v) { var l = e.closest('label'); return l ? l.textContent.trim() : v; } } return v; }
+  function lire(f) { var o = {}, lib = {}; new FormData(f).forEach(function (v, k) { if (k === 'signature') return; var t = texte(f, k, v); o[k] = o[k] ? o[k] + ' ; ' + t : t; lib[k] = libelle(f, k); }); o.libelles = lib; return o; }
   if (D.email) Array.prototype.forEach.call(document.querySelectorAll('input[name=email]'), function (i) { if (!i.value) i.value = D.email; });
   Array.prototype.forEach.call(document.querySelectorAll('form.f'), function (f) {
     var type = f.dataset.type, note = f.querySelector('.f-note');
