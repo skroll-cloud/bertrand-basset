@@ -71,7 +71,7 @@
   .choix.colonne { flex-direction:column; gap:8px; }
   .merci { display:none; background:var(--creme); padding:16px 20px; max-width:40em; }
   form.envoye .merci { display:block; }
-  form.envoye .q, form.envoye .envoyer, form.envoye .juridique { display:none; }
+  form.envoye .q, form.envoye .envoyer, form.envoye .juridique, form.envoye #lignes, form.envoye .actions, form.envoye .total { display:none; }
   .deux { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
 
   /* 4. l'autorisation */
@@ -217,9 +217,9 @@
     </div>
     <div class="actions" style="margin-top:12px"><button type="button" class="btn" id="ajouter">+ Ajouter un autre tirage</button></div>
     <input type="hidden" name="email">
-    <div class="total">Total : <b id="c-total">—</b> <span class="note" style="display:inline;margin:0">· je te confirme par mail, tu règles ensuite par carte ou virement</span></div>
-    <div class="envoyer"><button class="btn plein" type="submit">Commander</button><div class="note f-note"></div></div>
-    <div class="merci">C&#x27;est noté : je te réponds par mail avec le détail et le règlement.</div>
+    <div class="total">Total : <b id="c-total">—</b> <span class="note" style="display:inline;margin:0">· tu règles par carte à l’étape suivante, sécurisé par Stripe</span></div>
+    <div class="envoyer"><button class="btn plein" type="submit">Commander et payer</button><div class="note f-note"></div></div>
+    <div class="merci">Merci, c&#x27;est réglé. Je te préviens dès que tes tirages sont prêts.</div>
   </form>
 </section>
 
@@ -238,7 +238,7 @@
 </div>
 
 <script>
-window.LIVRAISON = {"slug": "gautier-02672d25", "prenom": "Gautier", "email": "gauthier.lp76@gmail.com", "url": "https://suecslynruuputmujudg.supabase.co/functions/v1/shozo-formulaires", "grille": {"10 × 15": {"brillant": [14, 35], "fineart": [22, 45]}, "13 × 18": {"brillant": [16, 40], "fineart": [26, 50]}, "15 × 20": {"brillant": [20, 45], "fineart": [30, 55]}, "16 × 20": {"brillant": [20, 45], "fineart": [30, 55]}, "18 × 24": {"brillant": [26, 55], "fineart": [38, 70]}, "20 × 20": {"brillant": [26, 55], "fineart": [38, 70]}, "A4": {"brillant": [32, 65], "fineart": [42, 75]}, "20 × 30": {"brillant": [32, 65], "fineart": [42, 80]}, "24 × 30": {"brillant": [32, 65], "fineart": [44, 80]}, "30 × 30": {"brillant": null, "fineart": [46, 85]}, "30 × 40": {"brillant": null, "fineart": [48, 90]}, "A3": {"brillant": null, "fineart": [50, 100]}, "30 × 45": {"brillant": null, "fineart": [52, 100]}, "40 × 40": {"brillant": null, "fineart": [56, 115]}, "40 × 50": {"brillant": null, "fineart": [60, 120]}}, "formats": {"10 × 15": "10 × 15 cm", "13 × 18": "13 × 18 cm", "15 × 20": "15 × 20 cm", "16 × 20": "16 × 20 cm", "18 × 24": "18 × 24 cm", "20 × 20": "20 × 20 cm", "A4": "A4, 21 × 29,7 cm", "20 × 30": "20 × 30 cm", "24 × 30": "24 × 30 cm", "30 × 30": "30 × 30 cm", "30 × 40": "30 × 40 cm", "A3": "A3, 29,7 × 42 cm", "30 × 45": "30 × 45 cm", "40 × 40": "40 × 40 cm", "40 × 50": "40 × 50 cm"}, "ratios": {"carré": ["20 × 20", "30 × 30", "40 × 40"], "4:5": ["16 × 20", "24 × 30", "40 × 50"], "3:4": ["15 × 20", "18 × 24", "30 × 40"], "A": ["13 × 18", "A4", "A3"], "2:3": ["10 × 15", "20 × 30", "30 × 45"]}, "photos": [{"v": "1", "r": "2:3"}, {"v": "2", "r": "2:3"}, {"v": "5", "r": "2:3"}, {"v": "7", "r": "carré"}, {"v": "9", "r": "2:3"}, {"v": "10", "r": "carré"}], "juridique": "Je soussigné autorise Bertrand Basset, photographe-auteur à Carantec, à utiliser les portraits réalisés de moi au studio de Carantec en octobre 2026 pour la série Shōzō, pour les usages cochés ci-dessus, à titre gratuit, en tout pays, pour une durée de dix ans. Les images ne seront ni vendues à des tiers ni utilisées dans un contexte qui porterait atteinte à ma dignité ou à ma vie privée. Je peux retirer cette autorisation à tout moment pour les usages à venir, par simple e-mail. Je garde le droit d'utiliser mes photos pour moi, comme je veux.", "hd": [], "zip": "gautier-portraits.zip"};
+window.LIVRAISON = {"slug": "gautier-02672d25", "prenom": "Gautier", "email": "gauthier.lp76@gmail.com", "url": "https://suecslynruuputmujudg.supabase.co/functions/v1/shozo-formulaires", "paiement": "https://suecslynruuputmujudg.supabase.co/functions/v1/tirages-paiement", "grille": {"10 × 15": {"brillant": [14, 35], "fineart": [22, 45]}, "13 × 18": {"brillant": [16, 40], "fineart": [26, 50]}, "15 × 20": {"brillant": [20, 45], "fineart": [30, 55]}, "16 × 20": {"brillant": [20, 45], "fineart": [30, 55]}, "18 × 24": {"brillant": [26, 55], "fineart": [38, 70]}, "20 × 20": {"brillant": [26, 55], "fineart": [38, 70]}, "A4": {"brillant": [32, 65], "fineart": [42, 75]}, "20 × 30": {"brillant": [32, 65], "fineart": [42, 80]}, "24 × 30": {"brillant": [32, 65], "fineart": [44, 80]}, "30 × 30": {"brillant": null, "fineart": [46, 85]}, "30 × 40": {"brillant": null, "fineart": [48, 90]}, "A3": {"brillant": null, "fineart": [50, 100]}, "30 × 45": {"brillant": null, "fineart": [52, 100]}, "40 × 40": {"brillant": null, "fineart": [56, 115]}, "40 × 50": {"brillant": null, "fineart": [60, 120]}}, "formats": {"10 × 15": "10 × 15 cm", "13 × 18": "13 × 18 cm", "15 × 20": "15 × 20 cm", "16 × 20": "16 × 20 cm", "18 × 24": "18 × 24 cm", "20 × 20": "20 × 20 cm", "A4": "A4, 21 × 29,7 cm", "20 × 30": "20 × 30 cm", "24 × 30": "24 × 30 cm", "30 × 30": "30 × 30 cm", "30 × 40": "30 × 40 cm", "A3": "A3, 29,7 × 42 cm", "30 × 45": "30 × 45 cm", "40 × 40": "40 × 40 cm", "40 × 50": "40 × 50 cm"}, "ratios": {"carré": ["20 × 20", "30 × 30", "40 × 40"], "4:5": ["16 × 20", "24 × 30", "40 × 50"], "3:4": ["15 × 20", "18 × 24", "30 × 40"], "A": ["13 × 18", "A4", "A3"], "2:3": ["10 × 15", "20 × 30", "30 × 45"]}, "photos": [{"v": "1", "r": "2:3"}, {"v": "2", "r": "2:3"}, {"v": "5", "r": "2:3"}, {"v": "7", "r": "carré"}, {"v": "9", "r": "2:3"}, {"v": "10", "r": "carré"}], "juridique": "Je soussigné autorise Bertrand Basset, photographe-auteur à Carantec, à utiliser les portraits réalisés de moi au studio de Carantec en octobre 2026 pour la série Shōzō, pour les usages cochés ci-dessus, à titre gratuit, en tout pays, pour une durée de dix ans. Les images ne seront ni vendues à des tiers ni utilisées dans un contexte qui porterait atteinte à ma dignité ou à ma vie privée. Je peux retirer cette autorisation à tout moment pour les usages à venir, par simple e-mail. Je garde le droit d'utiliser mes photos pour moi, comme je veux.", "hd": [], "zip": "gautier-portraits.zip"};
 (function () {
   var D = window.LIVRAISON, url = D.url, KEY = 'shozo:' + D.slug + ':';
 
@@ -250,7 +250,7 @@ window.LIVRAISON = {"slug": "gautier-02672d25", "prenom": "Gautier", "email": "g
   if (D.email) Array.prototype.forEach.call(document.querySelectorAll('input[name=email]'), function (i) { if (!i.value) i.value = D.email; });
   Array.prototype.forEach.call(document.querySelectorAll('form.f'), function (f) {
     var type = f.dataset.type, note = f.querySelector('.f-note');
-    try { var s = JSON.parse(localStorage.getItem(KEY + type) || 'null'); if (s && s._envoye) f.classList.add('envoye'); } catch (e) {}
+    if (type !== 'commande') try { var s = JSON.parse(localStorage.getItem(KEY + type) || 'null'); if (s && s._envoye) f.classList.add('envoye'); } catch (e) {}
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var o = lire(f); o.galerie = D.slug; o.prenom = D.prenom; o.type = type; o.date = new Date().toISOString();
@@ -260,6 +260,16 @@ window.LIVRAISON = {"slug": "gautier-02672d25", "prenom": "Gautier", "email": "g
         o.signature_png = canvas.toDataURL('image/png'); o.texte = D.juridique; o.page = location.href;
       }
       if (type === 'commande') { o = { galerie: o.galerie, prenom: o.prenom, type: type, date: o.date, email: o.email, tirages: detail(), total: total() + ' €', libelles: { email: 'E-mail', tirages: 'Tirages', total: 'Total' } }; }
+      /* commande : payée tout de suite (règle du 10 déc. 2026) ; la fonction recalcule les prix depuis la grille, enregistre la commande et ouvre Stripe */
+      if (type === 'commande' && D.paiement) {
+        var bouton = f.querySelector('button[type=submit]'); bouton.disabled = true; note.textContent = 'Ouverture du paiement…';
+        var ls = Array.prototype.map.call(lignes.children, function (l) { var c = choixDe(l); return { photo: l.querySelector('[name=photo]').value, papier: c.papier, format: c.format, cadre: l.querySelector('[name=cadre]').value, quantite: parseInt(l.querySelector('[name=quantite]').value, 10) }; });
+        fetch(D.paiement, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ galerie: D.slug, prenom: D.prenom, email: o.email, lignes: ls }) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { if (!j.url) throw new Error(j.error || ''); location.href = j.url; })
+          .catch(function (er) { bouton.disabled = false; note.textContent = (er && er.message) || 'Le paiement n’a pas pu s’ouvrir. Réessaie dans un instant.'; });
+        return;
+      }
       var fini = function () { f.classList.add('envoye'); note.textContent = ''; try { localStorage.setItem(KEY + type, JSON.stringify({ _envoye: true, quand: o.date })); } catch (e) {} };
       if (!url) { fini(); return; }   /* maquette : rien ne part */
       note.textContent = 'Envoi…';
@@ -268,6 +278,14 @@ window.LIVRAISON = {"slug": "gautier-02672d25", "prenom": "Gautier", "email": "g
         .catch(function () { note.textContent = 'Ça n’est pas parti. Réessaie dans un instant.'; });
     });
   });
+
+  /* retour de Stripe : payé → merci (et la fonction passe la commande « payée », prévient le studio) ; annulé → on le dit */
+  (function () {
+    var q = new URLSearchParams(location.search), f = document.getElementById('commande'), n = f && f.querySelector('.f-note');
+    if (!f) return;
+    if (q.get('commande') === 'payee') { f.classList.add('envoye'); if (D.paiement && q.get('session')) fetch(D.paiement + '?session=' + encodeURIComponent(q.get('session'))).catch(function () {}); }
+    else if (q.get('commande') === 'annulee') n.textContent = 'Paiement annulé : la commande n’est pas passée. Tu peux recommencer quand tu veux.';
+  })();
 
   /* la signature */
   var canvas = document.getElementById('signature'), ctx = canvas.getContext('2d'), signee = false, trace = false, last = null;
