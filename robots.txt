@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /galerie/
+
+Sitemap: https://bertrandbasset.com/sitemap.xml
