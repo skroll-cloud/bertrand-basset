@@ -3,150 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grand concours : gagnez Flying Car · Bertrand Basset</title>
-<meta name="description" content="Gagnez un tirage numéroté d'une valeur de 1 000 €. Chaque carte postale achetée, une chance de gagner. Tirage au sort et remise du lot le 24 décembre à 16 h, à la Brasserie Graphique, Carantec.">
+<title>Concours Flying Car, terminé · Bertrand Basset</title>
+<meta name="description" content="Le concours Flying Car est terminé. Les participations sont closes depuis le 24 décembre 2026 ; tirage au sort à la Brasserie Graphique, Carantec.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/vente.css?v=20261105">
+<style>
+  .fin .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .fin .cta a { text-decoration: none; color: var(--blanc); }
+  .fin .suite { margin-top: clamp(22px, 2.6vw, 36px); font: 400 15px/1.55 var(--sans); color: var(--gris); max-width: 52ch; }
+</style>
 </head>
 <body>
 
 <header class="barre" id="barre">
-  <a class="marque" href="#haut" aria-label="Haut de la page"><img src="assets/logo-b.svg" alt=""><span>Bertrand Basset<i>.</i></span></a>
-  <span class="barre-d">
-    <span class="barre-temps" id="barre-temps"></span>
-    <a class="btn-feu petit" href="#cartes">Acheter une carte</a>
-  </span>
+  <a class="marque" href="/" aria-label="Accueil"><img src="assets/logo-b.svg" alt=""><span>Bertrand Basset<i>.</i></span></a>
 </header>
 
 <main id="haut">
-
-  <!-- 1. LE GRAND CONCOURS -->
-  <section class="concours" aria-labelledby="t-concours">
+  <!-- Concours terminé le 24 déc. 2026 : la page de vente (cartes, formulaire, règlement) est dans l'historique git et dans
+       SITE INTERNET/site/_archives/24 déc. 2026 (concours Flying Car, page avant fermeture)/. -->
+  <section class="concours fin" aria-labelledby="t-concours">
     <div class="concours-texte">
       <p class="sur-titre">Grand concours</p>
-      <h1 id="t-concours">Gagnez un tirage numéroté d'une valeur de <span class="feu">1 000 €</span></h1>
-      <p class="ligne">Chaque carte postale achetée, une chance de gagner.</p>
-      <p class="date">Tirage au sort et remise du lot le 24 décembre, à 16 h, à la Brasserie Graphique.</p>
+      <h1 id="t-concours">Le concours est <span class="feu">terminé</span></h1>
+      <p class="ligne">Les participations sont closes depuis le 24 décembre 2026.</p>
+      <p class="date">Tirage au sort le 24 décembre à 16 h, à la Brasserie Graphique, Carantec. La personne qui gagne est prévenue par e-mail ou par téléphone.</p>
+      <p class="suite">Merci à toutes celles et ceux qui ont joué. Les cartes postales commandées restent à retirer à Carantec jusqu'à fin janvier, ou vous arrivent par la poste si vous avez choisi l'envoi.</p>
       <div class="cta">
-        <a class="btn-feu" href="#cartes">Acheter une carte postale, 6 € <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        <a class="btn-ligne" href="dustin-kolor/">Voir la série Dust'in Kolor</a>
+        <a class="btn-ligne" href="/">Retour à l'accueil</a>
       </div>
-      <p class="expo"><i></i>Exposition toujours en cours à la Brasserie Graphique, Carantec</p>
     </div>
     <figure class="concours-photo">
       <img src="images/concours/brasserie.jpg" alt="Flying Car, 70 × 124 cm, accroché au-dessus du bar de la Brasserie Graphique à Carantec" width="874" height="883" fetchpriority="high">
-      <!-- la flèche au crayon, du texte vers le tirage accroché au mur -->
-      <svg class="fleche" viewBox="0 0 300 200" aria-hidden="true">
-        <path class="trait" d="M10 188 C 70 182, 120 150, 160 112 S 240 60, 284 70"/>
-        <path class="trait trait2" d="M12 191 C 72 184, 124 153, 163 114 S 242 62, 286 72"/>
-        <path class="trait" d="M262 54 L 286 70 L 258 82"/>
-        <text x="118" y="96" transform="rotate(-24 118 96)">celui-là !</text>
-      </svg>
     </figure>
-  </section>
-
-  <!-- 2. FLYING CAR, EN GRAND -->
-  <section class="grand" aria-label="Flying Car">
-    <img src="images/concours/flying-car.jpg" alt="Flying Car : un véhicule chromé glisse dans une tempête de sable orange" width="1800" height="1013" loading="lazy" id="img-lot">
-    <div class="lot">
-      <p class="taille">Flying Car · 70 × 124 cm</p>
-      <p class="lot-texte">Le tirage à gagner est celui-là même qui est accroché au-dessus du bar de la Brasserie Graphique depuis le printemps, celui que plus de 2 000 visiteurs ont vu cet été. Tirage numéroté sur papier Hahnemühle Museum Etching 350 g, contrecollé sur Alu-Dibond, réalisé par Pix in the City.</p>
-      <a class="lot-lien" href="dustin-kolor/">Voir toute la série Dust'in Kolor <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-    </div>
-  </section>
-
-  <!-- 3. LES CARTES POSTALES -->
-  <section class="cartes" id="cartes" aria-labelledby="t-cartes">
-    <div class="cartes-tete">
-      <div>
-        <h2 id="t-cartes">Les cartes postales</h2>
-        <p class="ligne">Chaque carte postale achetée, une chance de gagner.</p>
-        <p class="format">Format DL, 10 × 21 cm · finition soft touch</p>
-      </div>
-      <!-- on choisit d'abord la formule (1, 3 ou 9 cartes), puis les cartes dans la galerie (Bertrand, 5 nov.) -->
-      <div class="tarifs" role="group" aria-label="Choisissez votre formule">
-        <button class="tarif unite" type="button" data-formule="1" aria-pressed="false"><b>6 €</b><span>1 carte</span></button>
-        <button class="tarif pack" type="button" data-formule="3" aria-pressed="false"><b>15 €</b><span>3 cartes</span></button>
-        <button class="tarif serie" type="button" data-formule="9" aria-pressed="false"><b>40 €</b><span>les 9 cartes</span></button>
-      </div>
-    </div>
-
-    <div class="galerie" id="galerie">
-      <div class="cp-vertical" id="cp-vertical"></div>
-      <div class="cp-paysage" id="cp-paysage"></div>
-    </div>
-
-    <div class="p-grille" id="participer">
-      <div class="p-gauche">
-        <div class="recap" aria-live="polite">
-          <p class="recap-n"><b id="r-n">0</b> <span id="r-lib">chance de gagner</span></p>
-          <p class="recap-prix" id="r-prix">0 €</p>
-          <p class="recap-port" id="r-port" hidden></p>
-        </div>
-        <p class="recap-note" id="r-note">Choisissez d'abord votre formule : 1 carte, 3 cartes ou les 9.</p>
-        <ul class="recap-liste" id="r-liste"></ul>
-        <p class="aide">Retrait à Carantec du 15 décembre à fin janvier, ou envoi par la poste, 4 € de port.</p>
-      </div>
-
-      <form class="form" id="form" novalidate aria-label="Commander mes cartes">
-        <div class="champs">
-          <label>Prénom<input name="prenom" autocomplete="given-name" required></label>
-          <label>Nom<input name="nom" autocomplete="family-name" required></label>
-          <label>E-mail<input name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"></label>
-          <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"></label>
-          <p class="champs-note large">L'e-mail ou le téléphone, au moins l'un des deux : c'est là que nous vous prévenons si vous gagnez.</p>
-        </div>
-        <fieldset class="remise">
-          <legend>Mes cartes</legend>
-          <label><input type="radio" name="remise" value="retrait" checked> Je les retire à Carantec, du 15 décembre à fin janvier</label>
-          <label><input type="radio" name="remise" value="envoi"> Envoyez-les-moi par la poste <span class="port" id="port-lib">(4 € de port)</span></label>
-        </fieldset>
-        <label class="case"><input type="checkbox" name="reglement" required><span>J'ai lu le <a href="#reglement">règlement</a>.</span></label>
-        <p class="erreurs" id="erreurs" role="alert" hidden></p>
-        <button class="btn-feu grand-b" type="submit">Acheter mes cartes</button>
-      </form>
-
-      <div class="merci" id="merci" hidden tabindex="-1">
-        <p class="sur-titre">Commande enregistrée</p>
-        <h3 id="merci-t"></h3>
-        <p id="merci-p"></p>
-        <p class="maquette">Maquette : rien n'est enregistré ni payé.</p>
-        <button class="btn-ligne" type="button" id="b-refaire">Modifier ma commande</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="reglement" id="reglement" aria-labelledby="t-reg">
-    <details>
-      <summary id="t-reg">Règlement du concours</summary>
-      <ol>
-        <li><b>Lot.</b> Le tirage numéroté Flying Car exposé à la Brasserie Graphique, 70 × 124 cm, papier Hahnemühle Museum Etching 350 g contrecollé sur Alu-Dibond, réalisé par Pix in the City, d'une valeur de 1 000 €.</li>
-        <li><b>Participer.</b> Chaque carte postale Dust'in Kolor achetée donne une chance de gagner. Le prénom, le nom et un e-mail ou un numéro de téléphone (au moins l'un des deux) sont demandés.</li>
-        <li><b>Cartes postales.</b> Format DL, 10 × 21 cm, finition soft touch. 6 € la carte, 3 pour 15 €, les 9 pour 40 €. À retirer à Carantec du 15 décembre à fin janvier, ou envoyées par la poste, 4 € de port pour la France métropolitaine. Pour l'étranger, un supplément est demandé, calculé selon le pays.</li>
-        <li><b>Tirage au sort.</b> Le 24 décembre 2026 à 16 h, à la Brasserie Graphique, Carantec. Le gagnant est prévenu par e-mail ou par téléphone.</li>
-        <li><b>Remise du lot.</b> Le jour même, à la Brasserie Graphique, ou plus tard sur rendez-vous, ou envoi par colis pour 70 €.</li>
-        <li><b>Données.</b> Le prénom, le nom, l'e-mail et le téléphone ne servent qu'au tirage et à la remise du lot.</li>
-      </ol>
-    </details>
   </section>
 </main>
 
 <footer class="pied"><p><b>Bertrand Basset.</b> Dust'in Kolor, Nevada, Burning Man, août 2016.</p></footer>
 
-<div class="action" id="action" hidden>
-  <p><b id="a-n">0</b> <span id="a-lib">chance</span> · <b id="a-prix">0 €</b></p>
-  <a class="btn-feu petit" href="#participer">Commander</a>
-</div>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image en grand" hidden>
-  <img id="lb-img" alt="">
-  <button class="rond lb-x" type="button" id="lb-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-  <button class="rond lb-g" type="button" id="lb-prec" aria-label="Précédente"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-  <button class="rond lb-d" type="button" id="lb-suiv" aria-label="Suivante"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-  <div class="lb-bas"><span id="lb-leg"></span><button class="btn-feu petit" type="button" id="lb-ajout">Ajouter cette carte</button></div>
-</div>
-
-<script src="js/vente.js?v=20261105"></script>
 </body>
 </html>
